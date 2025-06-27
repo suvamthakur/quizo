@@ -11,6 +11,7 @@ import Quizzes from "./components/quizzes/Quizzes";
 import CreateQuiz from "./components/quizzes/CreateQuiz";
 import JoinQuiz from "./components/quizzes/JoinQuiz";
 import WaitingRoom from "./components/quizzes/WaitingRoom";
+import ActiveQuiz from "./components/quizzes/ActiveQuiz";
 import MainLayout from "./components/layout/MainLayout";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -75,7 +76,14 @@ function App() {
                   <Route path="/quizzes" element={<Quizzes />} />
                   <Route path="/quizzes/create" element={<CreateQuiz />} />
                   <Route path="/quizzes/join" element={<JoinQuiz />} />
-                  <Route path="/quizzes/waiting-room/:quizId" element={<WaitingRoom />} />
+                  <Route
+                    path="/quizzes/waiting-room/:quizId"
+                    element={<WaitingRoom />}
+                  />
+                  <Route
+                    path="/quizzes/active/:quizId"
+                    element={<ActiveQuiz />}
+                  />
                   {/* Add more protected routes here */}
                 </Route>
               </Route>

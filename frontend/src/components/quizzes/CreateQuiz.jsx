@@ -1,78 +1,80 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { quizAPI } from '../../utils/api';
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { quizAPI } from "../../utils/api";
 
 const CreateQuiz = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
-  const [quizId, setQuizId] = useState('');
+  const [quizId, setQuizId] = useState("");
   const [formData, setFormData] = useState({
-    title: '',
-    description: '',
-    category: 'Topic', // Default to Topic
-    subCategory: '',
+    title: "",
+    topicDescription: "",
+    category: "Topic", // Default to Topic
+    topicName: "",
     numberOfQuestions: 5,
-    difficulty: 'medium',
+    difficulty: "medium",
     timePerQuestion: 30,
-    scheduledFor: ''
+    scheduledFor: "",
   });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({
       ...formData,
-      [name]: value
+      [name]: value,
     });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setError('');
+    setError("");
     setSuccess(false);
 
     try {
       // Validate form
       if (!formData.title) {
-        throw new Error('Title is required');
+        throw new Error("Title is required");
       }
       if (!formData.category) {
-        throw new Error('Category is required');
+        throw new Error("Category is required");
       }
       if (!formData.numberOfQuestions || formData.numberOfQuestions < 1) {
-        throw new Error('Number of questions must be at least 1');
+        throw new Error("Number of questions must be at least 1");
       }
       if (!formData.timePerQuestion || formData.timePerQuestion < 10) {
-        throw new Error('Time per question must be at least 10 seconds');
+        throw new Error("Time per question must be at least 10 seconds");
       }
       if (!formData.scheduledFor) {
-        throw new Error('Scheduled date and time is required');
+        throw new Error("Scheduled date and time is required");
       }
 
       // Ensure scheduled time is in the future
       const scheduledTime = new Date(formData.scheduledFor);
       const now = new Date();
       if (scheduledTime <= now) {
-        throw new Error('Scheduled time must be in the future');
+        throw new Error("Scheduled time must be in the future");
       }
 
       // Submit form
       const response = await quizAPI.createQuiz({
         ...formData,
         numberOfQuestions: parseInt(formData.numberOfQuestions),
-        timePerQuestion: parseInt(formData.timePerQuestion)
+        timePerQuestion: parseInt(formData.timePerQuestion),
       });
 
       if (response.data.success) {
         setSuccess(true);
         setQuizId(response.data.data.quizId);
       } else {
-        throw new Error(response.data.message || 'Failed to create quiz');
+        throw new Error(response.data.message || "Failed to create quiz");
       }
     } catch (err) {
-      setError(err.response?.data?.message || err.message || 'An error occurred');
+      setError(
+        err.response?.data?.message || err.message || "An error occurred"
+      );
     } finally {
       setLoading(false);
     }
@@ -102,7 +104,10 @@ const CreateQuiz = () => {
               Quiz Created Successfully!
             </h3>
             <div className="mt-2 max-w-xl text-sm text-gray-500 dark:text-gray-400 transition-colors duration-200">
-              <p>Your quiz has been created and scheduled. Share the Quiz ID with participants so they can join.</p>
+              <p>
+                Your quiz has been created and scheduled. Share the Quiz ID with
+                participants so they can join.
+              </p>
             </div>
             <div className="mt-5">
               <div className="flex items-center">
@@ -137,7 +142,7 @@ const CreateQuiz = () => {
               <div className="mt-4">
                 <button
                   type="button"
-                  onClick={() => navigate('/quizzes')}
+                  onClick={() => navigate("/quizzes")}
                   className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
                 >
                   Back to Quizzes
@@ -147,7 +152,10 @@ const CreateQuiz = () => {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-6 bg-white dark:bg-gray-800 shadow px-4 py-5 sm:rounded-lg sm:p-6 transition-colors duration-200">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-6 bg-white dark:bg-gray-800 shadow px-4 py-5 sm:rounded-lg sm:p-6 transition-colors duration-200"
+        >
           {error && (
             <div className="rounded-md bg-red-50 dark:bg-red-900 p-4 transition-colors duration-200">
               <div className="flex">
@@ -177,7 +185,10 @@ const CreateQuiz = () => {
 
           <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
             <div className="sm:col-span-6">
-              <label htmlFor="title" className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200">
+              <label
+                htmlFor="title"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+              >
                 Quiz Title
               </label>
               <div className="mt-1">
@@ -194,25 +205,11 @@ const CreateQuiz = () => {
               </div>
             </div>
 
-            <div className="sm:col-span-6">
-              <label htmlFor="description" className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200">
-                Description (Optional)
-              </label>
-              <div className="mt-1">
-                <textarea
-                  id="description"
-                  name="description"
-                  rows="3"
-                  value={formData.description}
-                  onChange={handleChange}
-                  className="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
-                  placeholder="Describe what your quiz is about"
-                ></textarea>
-              </div>
-            </div>
-
             <div className="sm:col-span-3">
-              <label htmlFor="category" className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200">
+              <label
+                htmlFor="category"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+              >
                 Category
               </label>
               <div className="mt-1">
@@ -231,24 +228,54 @@ const CreateQuiz = () => {
             </div>
 
             <div className="sm:col-span-3">
-              <label htmlFor="subCategory" className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200">
-                {formData.category === 'Book' ? 'Book Title' : 'Topic Name'} (Optional)
+              <label
+                htmlFor="topicName"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+              >
+                {formData.category === "Book" ? "Book Title" : "Topic Name"}{" "}
               </label>
               <div className="mt-1">
                 <input
                   type="text"
-                  name="subCategory"
-                  id="subCategory"
-                  value={formData.subCategory}
+                  name="topicName"
+                  id="topicName"
+                  value={formData.topicName}
                   onChange={handleChange}
                   className="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
-                  placeholder={formData.category === 'Book' ? 'Enter book title' : 'Enter topic name'}
+                  placeholder={
+                    formData.category === "Book"
+                      ? "Enter book title"
+                      : "Enter topic name"
+                  }
                 />
               </div>
             </div>
 
+            <div className="sm:col-span-6">
+              <label
+                htmlFor="topicDescription"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+              >
+                Description (Optional)
+              </label>
+              <div className="mt-1">
+                <textarea
+                  id="topicDescription"
+                  name="topicDescription"
+                  rows="3"
+                  value={formData.topicDescription}
+                  onChange={handleChange}
+                  className="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
+                  placeholder="Describe the topic"
+                ></textarea>
+              </div>
+            </div>
+
             <div className="sm:col-span-3">
-              <label htmlFor="numberOfQuestions" className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200">
+              <label
+                htmlFor="numberOfQuestions"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+              >
                 Number of Questions
               </label>
               <div className="mt-1">
@@ -267,7 +294,10 @@ const CreateQuiz = () => {
             </div>
 
             <div className="sm:col-span-3">
-              <label htmlFor="difficulty" className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200">
+              <label
+                htmlFor="difficulty"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+              >
                 Difficulty
               </label>
               <div className="mt-1">
@@ -287,7 +317,10 @@ const CreateQuiz = () => {
             </div>
 
             <div className="sm:col-span-3">
-              <label htmlFor="timePerQuestion" className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200">
+              <label
+                htmlFor="timePerQuestion"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+              >
                 Time Per Question (seconds)
               </label>
               <div className="mt-1">
@@ -306,7 +339,10 @@ const CreateQuiz = () => {
             </div>
 
             <div className="sm:col-span-3">
-              <label htmlFor="scheduledFor" className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200">
+              <label
+                htmlFor="scheduledFor"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+              >
                 Scheduled Date & Time
               </label>
               <div className="mt-1">
@@ -322,7 +358,8 @@ const CreateQuiz = () => {
                 />
               </div>
               <p className="mt-2 text-sm text-gray-500 dark:text-gray-400 transition-colors duration-200">
-                Schedule at least 10 minutes in the future to allow participants to join.
+                Schedule at least 10 minutes in the future to allow participants
+                to join.
               </p>
             </div>
           </div>
@@ -331,7 +368,7 @@ const CreateQuiz = () => {
             <div className="flex justify-end">
               <button
                 type="button"
-                onClick={() => navigate('/quizzes')}
+                onClick={() => navigate("/quizzes")}
                 className="bg-white dark:bg-gray-700 py-2 px-4 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
               >
                 Cancel
@@ -343,14 +380,30 @@ const CreateQuiz = () => {
               >
                 {loading ? (
                   <>
-                    <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    <svg
+                      className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      ></circle>
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      ></path>
                     </svg>
                     Creating...
                   </>
                 ) : (
-                  'Create Quiz'
+                  "Create Quiz"
                 )}
               </button>
             </div>

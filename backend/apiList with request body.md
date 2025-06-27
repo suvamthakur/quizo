@@ -1,6 +1,7 @@
 # Authentication API List with Request Body Examples
 
 ## Base URL
+
 ```
 http://localhost:5000/api
 ```
@@ -8,10 +9,12 @@ http://localhost:5000/api
 ## Authentication APIs
 
 ### 1. Register User
+
 - **URL**: `/auth/register`
 - **Method**: `POST`
 - **Description**: Register a new user
 - **Request Body**:
+
 ```json
 {
   "username": "testuser",
@@ -19,7 +22,9 @@ http://localhost:5000/api
   "password": "password123"
 }
 ```
+
 - **Response**:
+
 ```json
 {
   "success": true,
@@ -37,22 +42,27 @@ http://localhost:5000/api
   }
 }
 ```
+
 - **Error Responses**:
   - `400 Bad Request`: Username or email already exists
   - `400 Bad Request`: Validation error (e.g., password too short)
 
 ### 2. Login User
+
 - **URL**: `/auth/login`
 - **Method**: `POST`
 - **Description**: Login with existing user credentials
 - **Request Body**:
+
 ```json
 {
   "email": "test@example.com",
   "password": "password123"
 }
 ```
+
 - **Response**:
+
 ```json
 {
   "success": true,
@@ -70,20 +80,23 @@ http://localhost:5000/api
   }
 }
 ```
+
 - **Error Responses**:
   - `401 Unauthorized`: Invalid credentials
 
-
-
 ### 3. Get Current User
+
 - **URL**: `/auth/me`
 - **Method**: `GET`
 - **Description**: Get current user profile
 - **Headers**:
+
 ```
 Authorization: Bearer jwt_token
 ```
+
 - **Response**:
+
 ```json
 {
   "success": true,
@@ -110,52 +123,64 @@ Authorization: Bearer jwt_token
   }
 }
 ```
+
 - **Error Responses**:
   - `401 Unauthorized`: No token or invalid token
   - `404 Not Found`: User not found
 
 ### 4. Logout User
+
 - **URL**: `/auth/logout`
 - **Method**: `POST`
 - **Description**: Logout user (client-side token removal)
 - **Headers**:
+
 ```
 Authorization: Bearer jwt_token
 ```
+
 - **Response**:
+
 ```json
 {
   "success": true,
   "message": "Logged out successfully"
 }
 ```
+
 - **Error Responses**:
   - `401 Unauthorized`: No token or invalid token
 
 ## Quiz APIs
 
 ### 1. Create Quiz
+
 - **URL**: `/quiz/create`
 - **Method**: `POST`
 - **Description**: Create a new quiz with specified options
 - **Headers**:
+
 ```
 Authorization: Bearer jwt_token
 ```
+
 - **Request Body**:
+
 ```json
 {
   "title": "JavaScript Fundamentals",
-  "description": "Test your knowledge of JavaScript basics",
+  "topicDescription": "Test your knowledge of JavaScript basics",
   "category": "Topic",
-  "subCategory": "Programming",
+  "topicName": "Programming",
   "numberOfQuestions": 10,
   "difficulty": "medium",
   "timePerQuestion": 30,
   "scheduledFor": "2023-12-31T12:00:00Z"
 }
 ```
+
 - **Response**:
+
 ```json
 {
   "success": true,
@@ -167,6 +192,7 @@ Authorization: Bearer jwt_token
   }
 }
 ```
+
 - **Error Responses**:
   - `400 Bad Request`: Missing required fields
   - `401 Unauthorized`: No token or invalid token
@@ -175,28 +201,33 @@ Authorization: Bearer jwt_token
 ## Setting Up in Postman
 
 ### Collection Setup
+
 1. Create a new collection named "Live Quiz App"
 2. Set up environment variables:
    - `baseUrl`: http://localhost:5000/api
    - `token`: (will be automatically set after login)
 
 ### Automatic Token Handling
+
 For authenticated requests, add this to the "Tests" tab to automatically save the token:
+
 ```javascript
 if (pm.response.code === 200 || pm.response.code === 201) {
-    const jsonData = pm.response.json();
-    if (jsonData.data && jsonData.data.token) {
-        pm.environment.set("token", jsonData.data.token);
-    }
+  const jsonData = pm.response.json();
+  if (jsonData.data && jsonData.data.token) {
+    pm.environment.set("token", jsonData.data.token);
+  }
 }
 ```
 
 ### Request Setup
 
 #### 1. Register User
+
 - Method: POST
 - URL: {{baseUrl}}/auth/register
 - Body (raw JSON):
+
 ```json
 {
   "username": "testuser",
@@ -206,9 +237,11 @@ if (pm.response.code === 200 || pm.response.code === 201) {
 ```
 
 #### 2. Login User
+
 - Method: POST
 - URL: {{baseUrl}}/auth/login
 - Body (raw JSON):
+
 ```json
 {
   "email": "test@example.com",
@@ -216,9 +249,8 @@ if (pm.response.code === 200 || pm.response.code === 201) {
 }
 ```
 
-
-
 #### 3. Get Current User
+
 - Method: GET
 - URL: {{baseUrl}}/auth/me
 - Authorization:
@@ -226,6 +258,7 @@ if (pm.response.code === 200 || pm.response.code === 201) {
   - Token: {{token}}
 
 #### 4. Logout User
+
 - Method: POST
 - URL: {{baseUrl}}/auth/logout
 - Authorization:
@@ -233,18 +266,20 @@ if (pm.response.code === 200 || pm.response.code === 201) {
   - Token: {{token}}
 
 #### 5. Create Quiz
+
 - Method: POST
 - URL: {{baseUrl}}/quiz/create
 - Authorization:
   - Type: Bearer Token
   - Token: {{token}}
 - Body (raw JSON):
+
 ```json
 {
   "title": "JavaScript Fundamentals",
-  "description": "Test your knowledge of JavaScript basics",
+  "topicDescription": "Test your knowledge of JavaScript basics",
   "category": "Topic",
-  "subCategory": "Programming",
+  "topicName": "Programming",
   "numberOfQuestions": 10,
   "difficulty": "medium",
   "timePerQuestion": 30,

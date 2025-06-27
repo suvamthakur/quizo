@@ -1,9 +1,9 @@
-const Quiz = require('../models/quiz.model');
-const User = require('../models/user.model');
-const socketService = require('../services/socket.service');
-const aiService = require('../services/ai.service');
-const schedulerService = require('../services/scheduler.service');
-const mongoose = require('mongoose');
+const Quiz = require("../models/quiz.model");
+const User = require("../models/user.model");
+const socketService = require("../services/socket.service");
+const aiService = require("../services/ai.service");
+const schedulerService = require("../services/scheduler.service");
+const mongoose = require("mongoose");
 
 /**
  * Create a new quiz
@@ -14,54 +14,86 @@ exports.createQuiz = async (req, res, next) => {
   try {
     const {
       title,
-      description,
+      topicDescription,
       category,
-      subCategory,
+      topicName,
       numberOfQuestions,
       difficulty,
       timePerQuestion,
-      scheduledFor
+      scheduledFor,
     } = req.body;
 
     // Validate required fields
-    if (!title || !category || !numberOfQuestions || !difficulty || !timePerQuestion || !scheduledFor) {
+    if (
+      !title ||
+      !category ||
+      !numberOfQuestions ||
+      !difficulty ||
+      !timePerQuestion ||
+      !scheduledFor
+    ) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide all required fields'
+        message: "Please provide all required fields",
       });
     }
 
     // Create new quiz
     const quiz = new Quiz({
       title,
-      description,
+      topicDescription,
       creator: req.user._id,
       category,
-      subCategory,
+      topicName,
       difficulty,
-      status: 'scheduled',
+      status: "scheduled",
       scheduledFor: new Date(scheduledFor),
       // Initialize with empty questions array
       // Questions will be generated and added later
       questions: [],
       // Calculate total time limit based on number of questions and time per question
-      totalTimeLimit: numberOfQuestions * timePerQuestion
+      totalTimeLimit: numberOfQuestions * timePerQuestion,
     });
 
     // Generate quiz questions using AI service
     try {
-      const generatedQuestions = await aiService.generateQuizQuestions({
+      console.log(
+        `Quiz controller: Requesting ${numberOfQuestions} questions for quiz "${title}"`
+      );
+      console.log(
+        `Quiz parameters: category=${category}, topicName=${topicName}, difficulty=${difficulty}`
+      );
+
+      const quizParams = {
         category,
-        subCategory,
+        topicName,
+        topicDescription,
         numberOfQuestions: parseInt(numberOfQuestions),
         difficulty,
-        timePerQuestion: parseInt(timePerQuestion)
-      });
-      
+        timePerQuestion: parseInt(timePerQuestion),
+      };
+
+      console.log(
+        "Quiz controller: Sending parameters to AI service:",
+        JSON.stringify(quizParams, null, 2)
+      );
+
+      const generatedQuestions = await aiService.generateQuizQuestions(
+        quizParams
+      );
+
+      console.log(
+        `Quiz controller: Received ${generatedQuestions.length} questions from AI service`
+      );
+
       // Add generated questions to the quiz
       quiz.questions = generatedQuestions;
+
+      console.log(
+        `Quiz controller: Final question count in quiz: ${quiz.questions.length}`
+      );
     } catch (error) {
-      console.error('Failed to generate quiz questions:', error);
+      console.error("Failed to generate quiz questions:", error);
       // Continue with empty questions array if generation fails
       // Questions can be added manually later
     }
@@ -75,12 +107,12 @@ exports.createQuiz = async (req, res, next) => {
     // Return quiz data
     res.status(201).json({
       success: true,
-      message: 'Quiz created successfully',
+      message: "Quiz created successfully",
       data: {
         quizId: quiz._id,
         title: quiz.title,
-        scheduledFor: quiz.scheduledFor
-      }
+        scheduledFor: quiz.scheduledFor,
+      },
     });
   } catch (error) {
     next(error);
@@ -99,88 +131,94 @@ exports.joinQuiz = async (req, res, next) => {
 
     // First, we find the quiz and populate important user details
     const quiz = await Quiz.findById(quizId)
-      .populate('creator', 'username email')  // Get creator's details
-      .populate('participants.user', 'username email');  // Get all participants' details
+      .populate("creator", "username email") // Get creator's details
+      .populate("participants.user", "username email"); // Get all participants' details
 
     // Various checks
     if (!quiz) {
       return res.status(404).json({
         success: false,
-        message: 'Quiz not found'
+        message: "Quiz not found",
       });
     }
-    
+
     // Check quiz status - users can't join after quiz has started
-    if (quiz.status === 'active' || quiz.status === 'completed' || quiz.status === 'cancelled') {
+    if (
+      quiz.status === "active" ||
+      quiz.status === "completed" ||
+      quiz.status === "cancelled"
+    ) {
       return res.status(400).json({
         success: false,
-        message: `Cannot join quiz that has status: ${quiz.status}. Only scheduled quizzes can be joined.`
+        message: `Cannot join quiz that has status: ${quiz.status}. Only scheduled quizzes can be joined.`,
       });
     }
-    
+
     // Check if quiz is about to start (within 10 seconds)
     const now = new Date();
     const scheduledTime = new Date(quiz.scheduledFor);
     const timeUntilStart = scheduledTime - now;
-    
-    if (timeUntilStart <= 10000 && timeUntilStart > 0) { // 10 seconds or less until start
+
+    if (timeUntilStart <= 10000 && timeUntilStart > 0) {
+      // 10 seconds or less until start
       return res.status(400).json({
         success: false,
-        message: 'Cannot join quiz that is about to start in less than 10 seconds'
+        message:
+          "Cannot join quiz that is about to start in less than 10 seconds",
       });
     }
 
     // Check if participant exists and update their status
     const existingParticipantIndex = quiz.participants.findIndex(
-      p => p.user.toString() === userId.toString()
+      (p) => p.user.toString() === userId.toString()
     );
 
     if (existingParticipantIndex === -1) {
       // Add new participant if not found
       quiz.participants.push({
         user: userId,
-        status: 'waiting',
-        joinedAt: new Date()
+        status: "waiting",
+        joinedAt: new Date(),
       });
     } else {
       // Update existing participant's status and joinedAt time
-      quiz.participants[existingParticipantIndex].status = 'waiting';
+      quiz.participants[existingParticipantIndex].status = "waiting";
       quiz.participants[existingParticipantIndex].joinedAt = new Date();
     }
-    
+
     await quiz.save();
 
     // Prepare waiting room data
     const waitingRoomData = {
       quizId: quiz._id,
       title: quiz.title,
-      description: quiz.description,
-      creator: quiz.creator,          // Creator's name as required
-      category: quiz.category,        // Quiz topic as required
-      subCategory: quiz.subCategory,  // Sub-topics as required
+      topicDescription: quiz.topicDescription,
+      creator: quiz.creator, // Creator's name as required
+      category: quiz.category, // Quiz topic as required
+      topicName: quiz.topicName, // Sub-topics as required
       scheduledFor: quiz.scheduledFor, // Start time as required
       difficulty: quiz.difficulty,
       totalTimeLimit: quiz.totalTimeLimit,
-      participants: quiz.participants.map(p => ({
-        username: p.user.username,    // List of users with names as required
+      participants: quiz.participants.map((p) => ({
+        username: p.user.username, // List of users with names as required
         joinedAt: p.joinedAt,
-        status: p.status
+        status: p.status,
       })),
-      status: quiz.status
+      status: quiz.status,
     };
 
     // Emit socket event for real-time updates
-    socketService.emitToQuizRoom(quizId, 'quiz-participant-joined', {
+    socketService.emitToQuizRoom(quizId, "quiz-participant-joined", {
       userId: userId,
       username: req.user.username,
-      joinedAt: new Date()
+      joinedAt: new Date(),
     });
 
     // Send response
     res.status(200).json({
       success: true,
-      message: 'Successfully joined quiz waiting room',
-      data: waitingRoomData
+      message: "Successfully joined quiz waiting room",
+      data: waitingRoomData,
     });
   } catch (error) {
     next(error);
@@ -190,38 +228,38 @@ exports.joinQuiz = async (req, res, next) => {
 // When a user connects to the socket
 const handleQuizRoomEvents = (socket) => {
   // Join a quiz waiting room
-  socket.on('join-quiz-room', (data) => {
+  socket.on("join-quiz-room", (data) => {
     const { quizId, userId, username } = data;
-    
+
     // Join the socket room
     socket.join(`quiz:${quizId}`);
-    
+
     // Notify others in the room about new participant
-    socket.to(`quiz:${quizId}`).emit('user-joined', {
+    socket.to(`quiz:${quizId}`).emit("user-joined", {
       userId,
       username,
-      timestamp: new Date()
+      timestamp: new Date(),
     });
-    
+
     // Confirm join to the user
-    socket.emit('joined-quiz-room', {
+    socket.emit("joined-quiz-room", {
       quizId,
-      success: true
+      success: true,
     });
   });
-  
+
   // Handle user leaving
-  socket.on('leave-quiz-room', (data) => {
+  socket.on("leave-quiz-room", (data) => {
     const { quizId, userId, username } = data;
-    
+
     if (quizId) {
       socket.leave(`quiz:${quizId}`);
-      
+
       // Notify others about user leaving
-      socket.to(`quiz:${quizId}`).emit('user-left', {
+      socket.to(`quiz:${quizId}`).emit("user-left", {
         userId,
         username,
-        timestamp: new Date()
+        timestamp: new Date(),
       });
     }
   });
@@ -235,46 +273,49 @@ const handleQuizRoomEvents = (socket) => {
 exports.startQuiz = async (req, res, next) => {
   try {
     const quizId = req.params.id;
-    
+
     // Find the quiz
     const quiz = await Quiz.findById(quizId);
-    
+
     // Check if quiz exists
     if (!quiz) {
       return res.status(404).json({
         success: false,
-        message: 'Quiz not found'
+        message: "Quiz not found",
       });
     }
-    
+
     // Check if user is authorized (creator or admin)
-    if (quiz.creator.toString() !== req.user._id.toString() && req.user.role !== 'admin') {
+    if (
+      quiz.creator.toString() !== req.user._id.toString() &&
+      req.user.role !== "admin"
+    ) {
       return res.status(403).json({
         success: false,
-        message: 'Not authorized to start this quiz'
+        message: "Not authorized to start this quiz",
       });
     }
-    
+
     // Check if quiz can be started
-    if (quiz.status !== 'scheduled') {
+    if (quiz.status !== "scheduled") {
       return res.status(400).json({
         success: false,
-        message: `Quiz cannot be started. Current status: ${quiz.status}`
+        message: `Quiz cannot be started. Current status: ${quiz.status}`,
       });
     }
-    
+
     // Use the scheduler service to start the quiz
     await schedulerService.startQuiz(quiz);
-    
+
     res.status(200).json({
       success: true,
-      message: 'Quiz started successfully',
+      message: "Quiz started successfully",
       data: {
         quizId: quiz._id,
         title: quiz.title,
-        status: 'active',
-        startTime: new Date()
-      }
+        status: "active",
+        startTime: new Date(),
+      },
     });
   } catch (error) {
     next(error);
@@ -290,91 +331,91 @@ exports.submitAnswer = async (req, res, next) => {
   try {
     const { quizId, questionIndex, optionId } = req.body;
     const userId = req.user._id;
-    
+
     // Validate required fields
     if (!quizId || questionIndex === undefined || !optionId) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide quizId, questionIndex, and optionId'
+        message: "Please provide quizId, questionIndex, and optionId",
       });
     }
-    
+
     // Find the quiz
     const quiz = await Quiz.findById(quizId);
-    
+
     // Check if quiz exists and is active
     if (!quiz) {
       return res.status(404).json({
         success: false,
-        message: 'Quiz not found'
+        message: "Quiz not found",
       });
     }
-    
-    if (quiz.status !== 'active') {
+
+    if (quiz.status !== "active") {
       return res.status(400).json({
         success: false,
-        message: `Cannot submit answer. Quiz status: ${quiz.status}`
+        message: `Cannot submit answer. Quiz status: ${quiz.status}`,
       });
     }
-    
+
     // Check if question exists
     if (!quiz.questions[questionIndex]) {
       return res.status(404).json({
         success: false,
-        message: 'Question not found'
+        message: "Question not found",
       });
     }
-    
+
     // Check if option exists
     const question = quiz.questions[questionIndex];
     const selectedOption = question.options.find(
-      option => option._id.toString() === optionId.toString()
+      (option) => option._id.toString() === optionId.toString()
     );
-    
+
     if (!selectedOption) {
       return res.status(404).json({
         success: false,
-        message: 'Option not found'
+        message: "Option not found",
       });
     }
-    
+
     // Check if user is a participant
     const isParticipant = quiz.participants.some(
-      p => p.user.toString() === userId.toString()
+      (p) => p.user.toString() === userId.toString()
     );
-    
+
     if (!isParticipant) {
       return res.status(403).json({
         success: false,
-        message: 'You are not a participant in this quiz'
+        message: "You are not a participant in this quiz",
       });
     }
-    
+
     // Create answer object
     const answerData = {
       quizId: quizId,
       questionIndex: questionIndex,
       optionId: optionId,
-      userId: userId
+      userId: userId,
     };
-    
+
     // Use socket service to process the answer (same logic as socket-based submission)
     // This is a workaround for clients that might have socket connection issues
     const result = await processAnswer(answerData, req.user.username);
-    
+
     if (!result.success) {
       return res.status(400).json({
         success: false,
-        message: result.message
+        message: result.message,
       });
     }
-    
+
     res.status(200).json({
       success: true,
-      message: 'Answer submitted successfully',
+      message: "Answer submitted successfully",
       data: {
-        isCorrect: result.isCorrect
-      }
+        isCorrect: result.isCorrect,
+      },
     });
   } catch (error) {
     next(error);
@@ -389,46 +430,46 @@ exports.submitAnswer = async (req, res, next) => {
 exports.getCurrentQuestion = async (req, res, next) => {
   try {
     const quizId = req.params.id;
-    
+
     // Find the quiz
     const quiz = await Quiz.findById(quizId);
-    
+
     // Check if quiz exists and is active
     if (!quiz) {
       return res.status(404).json({
         success: false,
-        message: 'Quiz not found'
+        message: "Quiz not found",
       });
     }
-    
-    if (quiz.status !== 'active') {
+
+    if (quiz.status !== "active") {
       return res.status(400).json({
         success: false,
-        message: `Cannot get current question. Quiz status: ${quiz.status}`
+        message: `Cannot get current question. Quiz status: ${quiz.status}`,
       });
     }
-    
+
     // Get current question index from socket service
     const quizData = global.activeQuizzes?.get(quizId.toString());
-    
+
     if (!quizData) {
       return res.status(404).json({
         success: false,
-        message: 'Quiz data not found'
+        message: "Quiz data not found",
       });
     }
-    
+
     const questionIndex = quizData.currentQuestionIndex;
-    
+
     if (questionIndex < 0 || questionIndex >= quiz.questions.length) {
       return res.status(404).json({
         success: false,
-        message: 'No active question'
+        message: "No active question",
       });
     }
-    
+
     const question = quiz.questions[questionIndex];
-    
+
     // Prepare question data (without correct answer)
     const questionData = {
       quizId: quizId,
@@ -436,18 +477,18 @@ exports.getCurrentQuestion = async (req, res, next) => {
       questionNumber: questionIndex + 1,
       totalQuestions: quiz.questions.length,
       text: question.text,
-      options: question.options.map(option => ({
+      options: question.options.map((option) => ({
         _id: option._id,
-        text: option.text
+        text: option.text,
       })),
       timeLimit: question.timeLimit,
       points: question.points,
-      statistics: quizData.questionStatistics[questionIndex]
+      statistics: quizData.questionStatistics[questionIndex],
     };
-    
+
     res.status(200).json({
       success: true,
-      data: questionData
+      data: questionData,
     });
   } catch (error) {
     next(error);
@@ -462,51 +503,53 @@ exports.getCurrentQuestion = async (req, res, next) => {
  */
 const processAnswer = async (answerData, username) => {
   const { quizId, questionIndex, optionId, userId } = answerData;
-  
+
   // Get quiz data from memory
   const quizData = global.activeQuizzes?.get(quizId.toString());
-  
+
   if (!quizData || quizData.currentQuestionIndex !== questionIndex) {
     return {
       success: false,
-      message: 'Question is no longer active'
+      message: "Question is no longer active",
     };
   }
-  
+
   // Check if user already answered this question
   const answerKey = `${quizId}-${questionIndex}-${userId}`;
   if (quizData.answers[answerKey]) {
     return {
       success: false,
-      message: 'You have already answered this question'
+      message: "You have already answered this question",
     };
   }
-  
+
   // Get the question and check if the answer is correct
   const question = quizData.quiz.questions[questionIndex];
-  const selectedOption = question.options.find(option => option._id.toString() === optionId.toString());
-  
+  const selectedOption = question.options.find(
+    (option) => option._id.toString() === optionId.toString()
+  );
+
   if (!selectedOption) {
     return {
       success: false,
-      message: 'Invalid option selected'
+      message: "Invalid option selected",
     };
   }
-  
+
   const isCorrect = selectedOption.isCorrect;
-  
+
   // Store the answer
   quizData.answers[answerKey] = {
     userId,
     optionId,
     isCorrect,
-    timestamp: new Date()
+    timestamp: new Date(),
   };
-  
+
   // Update statistics
   quizData.statistics.answeredCount++;
   quizData.questionStatistics[questionIndex].answeredCount++;
-  
+
   if (isCorrect) {
     quizData.statistics.correctCount++;
     quizData.questionStatistics[questionIndex].correctCount++;
@@ -514,30 +557,42 @@ const processAnswer = async (answerData, username) => {
     quizData.statistics.incorrectCount++;
     quizData.questionStatistics[questionIndex].incorrectCount++;
   }
-  
+
   // Calculate percentages
-  const totalAnswered = quizData.questionStatistics[questionIndex].answeredCount;
+  const totalAnswered =
+    quizData.questionStatistics[questionIndex].answeredCount;
   if (totalAnswered > 0) {
-    quizData.questionStatistics[questionIndex].percentCorrect = 
-      Math.round((quizData.questionStatistics[questionIndex].correctCount / totalAnswered) * 100);
-    quizData.questionStatistics[questionIndex].percentIncorrect = 
-      Math.round((quizData.questionStatistics[questionIndex].incorrectCount / totalAnswered) * 100);
+    quizData.questionStatistics[questionIndex].percentCorrect = Math.round(
+      (quizData.questionStatistics[questionIndex].correctCount /
+        totalAnswered) *
+        100
+    );
+    quizData.questionStatistics[questionIndex].percentIncorrect = Math.round(
+      (quizData.questionStatistics[questionIndex].incorrectCount /
+        totalAnswered) *
+        100
+    );
   }
-  
+
   // Broadcast updated statistics to all participants
-  socketService.emitToQuizRoom(quizId, 'statistics-update', {
+  socketService.emitToQuizRoom(quizId, "statistics-update", {
     quizId,
     questionIndex,
     totalParticipants: quizData.statistics.totalParticipants,
     answeredCount: quizData.questionStatistics[questionIndex].answeredCount,
     percentCorrect: quizData.questionStatistics[questionIndex].percentCorrect,
-    percentIncorrect: quizData.questionStatistics[questionIndex].percentIncorrect
+    percentIncorrect:
+      quizData.questionStatistics[questionIndex].percentIncorrect,
   });
-  
-  console.log(`User ${userId} submitted answer for question ${questionIndex + 1} in quiz ${quizId}`);
-  
+
+  console.log(
+    `User ${userId} submitted answer for question ${
+      questionIndex + 1
+    } in quiz ${quizId}`
+  );
+
   return {
     success: true,
-    isCorrect
+    isCorrect,
   };
 };
