@@ -1,9 +1,92 @@
 const Quiz = require("../models/quiz.model");
 const User = require("../models/user.model");
+const Result = require("../models/result.model");
 const socketService = require("../services/socket.service");
 const aiService = require("../services/ai.service");
 const schedulerService = require("../services/scheduler.service");
 const mongoose = require("mongoose");
+
+/**
+ * Get user quiz statistics
+ * @route GET /api/quiz/user-stats
+ * @access Private
+ */
+exports.getUserQuizStats = async (req, res, next) => {
+  try {
+    const userId = req.user._id;
+
+    // Get all completed quiz results for the user
+    const results = await Result.find({
+      user: userId,
+      status: "completed",
+    })
+      .populate("quiz", "title")
+      .sort({ completedAt: -1 })
+      .lean({ virtuals: true }); // Include virtuals with lean query
+
+    // Calculate statistics
+    const quizzesTaken = results.length;
+
+    // Calculate average score manually
+    let totalScore = 0;
+    results.forEach((result) => {
+      // Calculate percentage score manually: (correctAnswers / totalAnswers) * 100
+      const totalAnswers = result.answers?.length || 0;
+      const percentageScore =
+        totalAnswers > 0
+          ? Math.round((result.correctAnswers / totalAnswers) * 100)
+          : 0;
+      totalScore += percentageScore;
+    });
+    const averageScore =
+      quizzesTaken > 0 ? Math.round(totalScore / quizzesTaken) : 0;
+
+    console.log(
+      "Results with scores:",
+      results.map((r) => ({
+        id: r._id,
+        correctAnswers: r.correctAnswers,
+        totalAnswers: r.answers?.length,
+        calculatedScore:
+          r.answers?.length > 0
+            ? Math.round((r.correctAnswers / r.answers.length) * 100)
+            : 0,
+      }))
+    );
+
+    // Format recent activity (last 5 quizzes) with manually calculated scores
+    const recentActivity = results.slice(0, 5).map((result) => {
+      // Calculate percentage score manually for each result
+      const totalAnswers = result.answers?.length || 0;
+      const percentageScore =
+        totalAnswers > 0
+          ? Math.round((result.correctAnswers / totalAnswers) * 100)
+          : 0;
+
+      return {
+        quizId: result.quiz._id,
+        quizTitle: result.quiz.title,
+        score: percentageScore,
+        correctAnswers: result.correctAnswers,
+        incorrectAnswers: result.incorrectAnswers,
+        completedAt: result.completedAt,
+      };
+    });
+
+    res.status(200).json({
+      success: true,
+      data: {
+        stats: {
+          quizzesTaken,
+          averageScore,
+        },
+        recentActivity,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 
 /**
  * Create a new quiz

@@ -63,6 +63,10 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.get("/", (req, res) => {
+  res.send("Welcome to the Quiz App API!");
+});
+
 // API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/quiz", quizRoutes);

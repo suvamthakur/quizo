@@ -1,9 +1,52 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
+import { useState, useEffect } from "react";
+import { quizAPI } from "../../utils/api";
 
 const Dashboard = () => {
   const { user, loading, error, logout } = useAuth();
   const navigate = useNavigate();
+  const [stats, setStats] = useState({
+    quizzesTaken: 0,
+    averageScore: 0,
+  });
+  const [recentActivity, setRecentActivity] = useState([]);
+  const [loadingStats, setLoadingStats] = useState(false);
+  const [statsError, setStatsError] = useState("");
+
+  useEffect(() => {
+    if (user) {
+      fetchUserStats();
+    }
+  }, [user]);
+
+  const fetchUserStats = async () => {
+    setLoadingStats(true);
+    setStatsError("");
+
+    try {
+      const response = await quizAPI.getUserStats();
+
+      if (response.data.success) {
+        const { stats, recentActivity } = response.data.data;
+        setStats(stats);
+        setRecentActivity(recentActivity);
+      } else {
+        throw new Error("Failed to fetch user statistics");
+      }
+    } catch (err) {
+      console.error("Error fetching user stats:", err);
+      setStatsError("Failed to load statistics. Please try again later.");
+      // Set default values in case of error
+      setStats({
+        quizzesTaken: 0,
+        averageScore: 0,
+      });
+      setRecentActivity([]);
+    } finally {
+      setLoadingStats(false);
+    }
+  };
 
   const handleLogout = async () => {
     await logout();
@@ -72,20 +115,108 @@ const Dashboard = () => {
                       {user.email}
                     </p>
 
-                    <div className="mt-8">
+                    <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {/* Quiz Statistics Card */}
                       <div className="rounded-lg bg-white dark:bg-gray-800 p-6 shadow transition-colors duration-200">
                         <h3 className="text-lg font-medium text-gray-900 dark:text-white transition-colors duration-200">
-                          Create a Quiz
+                          Quiz Statistics
                         </h3>
-                        <p className="mt-2 text-gray-600 dark:text-gray-400 transition-colors duration-200">
-                          Create a new quiz with custom questions and settings.
-                        </p>
+                        {loadingStats ? (
+                          <div className="mt-4 flex justify-center">
+                            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-500 dark:border-indigo-400"></div>
+                          </div>
+                        ) : statsError ? (
+                          <div className="mt-4 text-center text-red-500 dark:text-red-400">
+                            {statsError}
+                          </div>
+                        ) : (
+                          <div className="mt-4 grid grid-cols-2 gap-4">
+                            <div className="bg-indigo-50 dark:bg-indigo-900/30 p-4 rounded-lg text-center">
+                              <p className="text-sm text-gray-500 dark:text-gray-400">
+                                Quizzes Taken
+                              </p>
+                              <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
+                                {stats.quizzesTaken}
+                              </p>
+                            </div>
+                            <div className="bg-green-50 dark:bg-green-900/30 p-4 rounded-lg text-center">
+                              <p className="text-sm text-gray-500 dark:text-gray-400">
+                                Avg. Score
+                              </p>
+                              <p className="text-2xl font-bold text-green-600 dark:text-green-400">
+                                {stats.averageScore}%
+                              </p>
+                            </div>
+                          </div>
+                        )}
                         <button
                           className="mt-4 inline-flex items-center rounded-md border border-transparent bg-indigo-600 dark:bg-indigo-700 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 dark:hover:bg-indigo-600 transition-colors duration-200"
-                          onClick={() => navigate("/create-quiz")}
+                          onClick={() => navigate("/quizzes")}
                         >
-                          Create Quiz
+                          Browse Quizzes
                         </button>
+                      </div>
+
+                      {/* Recent Activity Card */}
+                      <div className="rounded-lg bg-white dark:bg-gray-800 p-6 shadow transition-colors duration-200">
+                        <h3 className="text-lg font-medium text-gray-900 dark:text-white transition-colors duration-200">
+                          Recent Activity
+                        </h3>
+                        {loadingStats ? (
+                          <div className="mt-4 flex justify-center">
+                            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-500 dark:border-indigo-400"></div>
+                          </div>
+                        ) : statsError ? (
+                          <div className="mt-4 text-center text-red-500 dark:text-red-400">
+                            {statsError}
+                          </div>
+                        ) : recentActivity.length > 0 ? (
+                          <div className="mt-4 space-y-3">
+                            {recentActivity.map((activity, index) => (
+                              <div
+                                key={index}
+                                className="border-b border-gray-200 dark:border-gray-700 pb-3 last:border-0 last:pb-0"
+                              >
+                                <p className="font-medium text-gray-800 dark:text-gray-200">
+                                  {activity.quizTitle}
+                                </p>
+                                <div className="flex justify-between items-center mt-1">
+                                  <span className="text-sm text-gray-500 dark:text-gray-400">
+                                    Score: {activity.score}%
+                                  </span>
+                                  <span className="text-xs text-gray-400 dark:text-gray-500">
+                                    {new Date(
+                                      activity.completedAt
+                                    ).toLocaleDateString()}
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="mt-4">
+                            <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+                              <p>No recent quiz activity</p>
+                              <p className="text-sm mt-2">
+                                Join a quiz to see your results here
+                              </p>
+                            </div>
+                          </div>
+                        )}
+                        <div className="flex space-x-4 mt-4">
+                          <button
+                            className="flex-1 inline-flex justify-center items-center rounded-md border border-transparent bg-indigo-600 dark:bg-indigo-700 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 dark:hover:bg-indigo-600 transition-colors duration-200"
+                            onClick={() => navigate("/create-quiz")}
+                          >
+                            Create Quiz
+                          </button>
+                          <button
+                            className="flex-1 inline-flex justify-center items-center rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors duration-200"
+                            onClick={() => navigate("/quizzes")}
+                          >
+                            Join Quiz
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>

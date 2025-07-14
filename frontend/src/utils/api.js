@@ -51,6 +51,7 @@ export const quizAPI = {
   startQuiz: (quizId) => api.post(`/quiz/start/${quizId}`),
   submitAnswer: (answerData) => api.post("/quiz/submit-answer", answerData),
   getCurrentQuestion: (quizId) => api.get(`/quiz/${quizId}/current-question`),
+  getUserStats: () => api.get("/quiz/user-stats"),
 };
 
 export default api;
