@@ -33,7 +33,7 @@ const ActiveQuiz = () => {
     console.log("Initializing socket connection for active quiz...");
 
     // Connect to socket server
-    const newSocket = io("http://localhost:5000", {
+    const newSocket = io(import.meta.env.VITE_BACKEND_URL, {
       query: { token: localStorage.getItem("token") },
       transports: ["websocket"],
       reconnection: true,
