@@ -237,36 +237,56 @@ const ActiveQuiz = () => {
                   Total Participants
                 </dt>
                 <dd className="mt-1 text-sm text-gray-900 dark:text-white sm:mt-0 sm:col-span-2 transition-colors duration-200">
-                  {results?.totalParticipants || 0}
+                  {results.leaderboard.length}
                 </dd>
               </div>
 
+              {results?.currentQuestionIndex && (
+                <div className="bg-white dark:bg-gray-800 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 transition-colors duration-200">
+                  <dt className="text-sm font-medium text-gray-500 dark:text-gray-400 transition-colors duration-200">
+                    Total Questions
+                  </dt>
+                  <dd className="mt-1 text-sm text-gray-900 dark:text-white sm:mt-0 sm:col-span-2 transition-colors duration-200">
+                    {(results?.currentQuestionIndex || 0) + 1}
+                  </dd>
+                </div>
+              )}
+
               <div className="bg-white dark:bg-gray-800 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 transition-colors duration-200">
                 <dt className="text-sm font-medium text-gray-500 dark:text-gray-400 transition-colors duration-200">
-                  Correct Answers
+                  Your Correct Answers
                 </dt>
                 <dd className="mt-1 text-sm text-gray-900 dark:text-white sm:mt-0 sm:col-span-2 transition-colors duration-200">
-                  {results?.correctCount || 0}
+                  {results.leaderboard.find((e) => e.userId == user._id)
+                    ?.correctAnswers || 0}
                 </dd>
               </div>
 
               <div className="bg-gray-50 dark:bg-gray-900 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 transition-colors duration-200">
                 <dt className="text-sm font-medium text-gray-500 dark:text-gray-400 transition-colors duration-200">
-                  Incorrect Answers
+                  Your Incorrect Answers
                 </dt>
                 <dd className="mt-1 text-sm text-gray-900 dark:text-white sm:mt-0 sm:col-span-2 transition-colors duration-200">
-                  {results?.incorrectCount || 0}
+                  {results.leaderboard.find((e) => e.userId == user._id)
+                    ?.incorrectAnswers || 0}
                 </dd>
               </div>
 
-              <div className="bg-white dark:bg-gray-800 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 transition-colors duration-200">
-                <dt className="text-sm font-medium text-gray-500 dark:text-gray-400 transition-colors duration-200">
-                  Percentage Correct
-                </dt>
-                <dd className="mt-1 text-sm text-gray-900 dark:text-white sm:mt-0 sm:col-span-2 transition-colors duration-200">
-                  {results?.percentCorrect || 0}%
-                </dd>
-              </div>
+              {results?.currentQuestionIndex && (
+                <div className="bg-white dark:bg-gray-800 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 transition-colors duration-200">
+                  <dt className="text-sm font-medium text-gray-500 dark:text-gray-400 transition-colors duration-200">
+                    Percentage Correct
+                  </dt>
+
+                  <dd className="mt-1 text-sm text-gray-900 dark:text-white sm:mt-0 sm:col-span-2 transition-colors duration-200">
+                    {((results.leaderboard.find((e) => e.userId == user._id)
+                      ?.correctAnswers || 0) *
+                      100) /
+                      ((results?.currentQuestionIndex || 0) + 1)}
+                    %
+                  </dd>
+                </div>
+              )}
             </dl>
           </div>
         </div>
@@ -318,12 +338,14 @@ const ActiveQuiz = () => {
                       >
                         Incorrect
                       </th>
-                      <th
-                        scope="col"
-                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider transition-colors duration-200"
-                      >
-                        Percentage
-                      </th>
+                      {results.currentQuestionIndex && (
+                        <th
+                          scope="col"
+                          className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider transition-colors duration-200"
+                        >
+                          Percentage
+                        </th>
+                      )}
                     </tr>
                   </thead>
                   <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700 transition-colors duration-200">
@@ -354,9 +376,13 @@ const ActiveQuiz = () => {
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white transition-colors duration-200">
                             {entry.incorrectAnswers}
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white transition-colors duration-200">
-                            {entry.percentageScore}%
-                          </td>
+                          {results.currentQuestionIndex && (
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white transition-colors duration-200">
+                              {(entry.correctAnswers * 100) /
+                                (results.currentQuestionIndex + 1)}
+                              %
+                            </td>
+                          )}
                         </tr>
                       );
                     })}

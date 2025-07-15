@@ -318,6 +318,8 @@ const notifyQuizStarted = (quiz) => {
 const notifyQuizCompleted = async (quiz) => {
   if (!io) return;
 
+  console.log("GLOBAL DATA BEFORE FINAL STAT: ", global);
+
   // Get final statistics
   const quizData = global.activeQuizzes.get(quiz._id.toString());
   const finalStats = quizData ? quizData.statistics : {};
@@ -347,6 +349,8 @@ const notifyQuizCompleted = async (quiz) => {
 
     // Add leaderboard to final stats
     finalStats.leaderboard = formattedLeaderboard;
+
+    console.log("FINAL STAT: ", finalStats);
 
     // Emit quiz completed event with leaderboard
     emitToQuizRoom(quiz._id, "quiz-completed", {
@@ -474,6 +478,7 @@ const sendNextQuestion = (quizId) => {
       correctOptionId: quizData.currentCorrectOptionId,
       explanation: quizData.currentExplanation,
       statistics: quizData.questionStatistics[questionIndex],
+      currentQuestionIndex: quizData.currentQuestionIndex,
     });
 
     // Wait 5 seconds before sending the next question
@@ -612,6 +617,8 @@ const handleLiveQuizEvents = (socket) => {
         result.completedAt = timestamp;
       }
 
+      // Update final result
+      result.status = "completed";
       await result.save();
       console.log(
         `Saved result for user ${userId} on question ${
