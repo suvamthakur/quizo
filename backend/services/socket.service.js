@@ -352,11 +352,23 @@ const notifyQuizCompleted = async (quiz) => {
 
     console.log("FINAL STAT: ", finalStats);
 
-    // Emit quiz completed event with leaderboard
+    // Prepare questions with correct answers and explanations
+    const questionsWithAnswers = quiz.questions.map((question) => {
+      const correctOption = question.options.find((option) => option.isCorrect);
+      return {
+        text: question.text,
+        options: question.options,
+        correctOptionId: correctOption ? correctOption._id : null,
+        explanation: question.explanation || "",
+      };
+    });
+
+    // Emit quiz completed event with leaderboard and questions with answers
     emitToQuizRoom(quiz._id, "quiz-completed", {
       quizId: quiz._id,
       completionTime: new Date(),
       statistics: finalStats,
+      questionsWithAnswers: questionsWithAnswers,
     });
 
     // Update quiz status in database
@@ -367,11 +379,23 @@ const notifyQuizCompleted = async (quiz) => {
   } catch (error) {
     console.error(`Error generating leaderboard for quiz ${quiz._id}:`, error);
 
+    // Prepare questions with correct answers and explanations even if leaderboard fails
+    const questionsWithAnswers = quiz.questions.map((question) => {
+      const correctOption = question.options.find((option) => option.isCorrect);
+      return {
+        text: question.text,
+        options: question.options,
+        correctOptionId: correctOption ? correctOption._id : null,
+        explanation: question.explanation || "",
+      };
+    });
+
     // Still emit the event even if leaderboard generation fails
     emitToQuizRoom(quiz._id, "quiz-completed", {
       quizId: quiz._id,
       completionTime: new Date(),
       statistics: finalStats,
+      questionsWithAnswers: questionsWithAnswers,
     });
   }
 
@@ -471,12 +495,10 @@ const sendNextQuestion = (quizId) => {
 
   // Schedule the next question after the time limit
   setTimeout(() => {
-    // Send the correct answer and statistics
+    // Send only the statistics, not the correct answer or explanation
     emitToQuizRoom(quizId, "question-ended", {
       quizId: quizId,
       questionIndex: questionIndex,
-      correctOptionId: quizData.currentCorrectOptionId,
-      explanation: quizData.currentExplanation,
       statistics: quizData.questionStatistics[questionIndex],
       currentQuestionIndex: quizData.currentQuestionIndex,
     });

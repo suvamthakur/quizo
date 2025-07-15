@@ -71,6 +71,13 @@ function constructPrompt(
     subject += ` in the ${category} category`;
   }
 
+  // Special instruction for book quizzes to avoid title repetition
+  let bookInstruction = "";
+  if (category === "Book") {
+    bookInstruction =
+      "\n\nIMPORTANT: For book quizzes, do not repeat the book title in every question. Focus on the content, storyline, characters, and themes instead.";
+  }
+
   let additionalContext = "";
   if (topicDescription && topicDescription.trim()) {
     additionalContext = `\n\nAdditional requirements: ${topicDescription.trim()}`;
@@ -78,7 +85,7 @@ function constructPrompt(
 
   console.log("numberOfQuestions: ", numberOfQuestions);
 
-  return `Generate EXACTLY ${numberOfQuestions} multiple-choice quiz questions about ${subject} with ${difficulty} difficulty level. It is CRITICAL that you generate the exact number of questions requested - no more, no less.${additionalContext}
+  return `Generate EXACTLY ${numberOfQuestions} multiple-choice quiz questions about ${subject} with ${difficulty} difficulty level. It is CRITICAL that you generate the exact number of questions requested - no more, no less.${additionalContext}${bookInstruction}
 
 For each question, provide:
 1. The question text

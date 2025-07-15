@@ -90,8 +90,8 @@ const ActiveQuiz = () => {
     // Listen for question ended event
     newSocket.on("question-ended", (data) => {
       console.log("Question ended:", data);
-      setCorrectAnswer(data.correctOptionId);
-      setExplanation(data.explanation);
+      // No longer setting correctAnswer and explanation here
+      // as they should only be revealed at the end of the quiz
     });
 
     // Listen for quiz completed event
@@ -397,6 +397,80 @@ const ActiveQuiz = () => {
           </div>
         </div>
 
+        {/* Questions and Answers Section */}
+        {results?.questionsWithAnswers &&
+          results.questionsWithAnswers.length > 0 && (
+            <div className="mt-8 bg-white dark:bg-gray-800 shadow overflow-hidden sm:rounded-lg transition-colors duration-200">
+              <div className="px-4 py-5 sm:px-6">
+                <h3 className="text-lg leading-6 font-medium text-gray-900 dark:text-white transition-colors duration-200">
+                  Questions and Answers
+                </h3>
+                <p className="mt-1 max-w-2xl text-sm text-gray-500 dark:text-gray-400 transition-colors duration-200">
+                  Review all questions with correct answers and explanations
+                </p>
+              </div>
+
+              <div className="border-t border-gray-200 dark:border-gray-700 transition-colors duration-200">
+                <div className="divide-y divide-gray-200 dark:divide-gray-700">
+                  {results.questionsWithAnswers.map((question, index) => (
+                    <div key={index} className="p-6">
+                      <h4 className="text-xl font-medium text-gray-900 dark:text-white mb-4 transition-colors duration-200">
+                        Question {index + 1}: {question.text}
+                      </h4>
+
+                      <div className="space-y-3 mb-4">
+                        {question.options.map((option) => (
+                          <div
+                            key={option._id}
+                            className={`p-3 border rounded-lg ${
+                              option._id === question.correctOptionId
+                                ? "border-green-500 bg-green-50 dark:bg-green-900 dark:border-green-400"
+                                : "border-gray-300 dark:border-gray-600"
+                            }`}
+                          >
+                            <div className="flex items-start">
+                              <div className="flex-shrink-0">
+                                <div
+                                  className={`h-5 w-5 rounded-full border ${
+                                    option._id === question.correctOptionId
+                                      ? "border-green-500 bg-green-500 dark:border-green-400 dark:bg-green-400"
+                                      : "border-gray-400 dark:border-gray-500"
+                                  }`}
+                                ></div>
+                              </div>
+                              <div className="ml-3 text-sm">
+                                <label
+                                  className={`font-medium ${
+                                    option._id === question.correctOptionId
+                                      ? "text-green-700 dark:text-green-200"
+                                      : "text-gray-700 dark:text-gray-200"
+                                  }`}
+                                >
+                                  {option.text}
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {question.explanation && (
+                        <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900 rounded-lg transition-colors duration-200">
+                          <h5 className="font-medium text-blue-800 dark:text-blue-200 transition-colors duration-200">
+                            Explanation:
+                          </h5>
+                          <p className="mt-1 text-blue-700 dark:text-blue-300 transition-colors duration-200">
+                            {question.explanation}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
         <div className="mt-6 text-center">
           <button
             onClick={handleExitQuiz}
@@ -440,14 +514,6 @@ const ActiveQuiz = () => {
                       selectedOption === option._id
                         ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-900 dark:border-indigo-400"
                         : "border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500"
-                    } ${
-                      correctAnswer === option._id
-                        ? "border-green-500 bg-green-50 dark:bg-green-900 dark:border-green-400"
-                        : correctAnswer &&
-                          selectedOption === option._id &&
-                          selectedOption !== correctAnswer
-                        ? "border-red-500 bg-red-50 dark:bg-red-900 dark:border-red-400"
-                        : ""
                     }`}
                   >
                     <div className="flex items-start">
@@ -457,14 +523,6 @@ const ActiveQuiz = () => {
                             selectedOption === option._id
                               ? "border-indigo-500 bg-indigo-500 dark:border-indigo-400 dark:bg-indigo-400"
                               : "border-gray-400 dark:border-gray-500"
-                          } ${
-                            correctAnswer === option._id
-                              ? "border-green-500 bg-green-500 dark:border-green-400 dark:bg-green-400"
-                              : correctAnswer &&
-                                selectedOption === option._id &&
-                                selectedOption !== correctAnswer
-                              ? "border-red-500 bg-red-500 dark:border-red-400 dark:bg-red-400"
-                              : ""
                           }`}
                         ></div>
                       </div>
@@ -474,14 +532,6 @@ const ActiveQuiz = () => {
                             selectedOption === option._id
                               ? "text-indigo-700 dark:text-indigo-200"
                               : "text-gray-700 dark:text-gray-200"
-                          } ${
-                            correctAnswer === option._id
-                              ? "text-green-700 dark:text-green-200"
-                              : correctAnswer &&
-                                selectedOption === option._id &&
-                                selectedOption !== correctAnswer
-                              ? "text-red-700 dark:text-red-200"
-                              : ""
                           } transition-colors duration-200`}
                         >
                           {option.text}
@@ -492,16 +542,7 @@ const ActiveQuiz = () => {
                 ))}
               </div>
 
-              {explanation && (
-                <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900 rounded-lg transition-colors duration-200">
-                  <h5 className="font-medium text-blue-800 dark:text-blue-200 transition-colors duration-200">
-                    Explanation:
-                  </h5>
-                  <p className="mt-1 text-blue-700 dark:text-blue-300 transition-colors duration-200">
-                    {explanation}
-                  </p>
-                </div>
-              )}
+              {/* Explanation section removed - will only be shown at the end of the quiz */}
 
               <div className="mt-6">
                 <button
