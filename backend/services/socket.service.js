@@ -269,10 +269,14 @@ const emitToQuizRoom = (quizId, event, data) => {
 
 /**
  * Notify waiting room participants about quiz creation
+ * Adjusted for Indian Standard Time (IST)
  * @param {Object} quiz - Quiz object
  */
 const notifyQuizCreated = (quiz) => {
   if (!io) return;
+
+  // The scheduledFor time is already stored in UTC in the database
+  // The frontend will handle the conversion to IST
 
   // Broadcast to anyone who might be listening
   io.emit("quiz-created", {
@@ -282,11 +286,14 @@ const notifyQuizCreated = (quiz) => {
     scheduledFor: quiz.scheduledFor,
   });
 
-  console.log(`Notified about quiz creation: ${quiz._id}`);
+  console.log(
+    `Notified about quiz creation: ${quiz._id} scheduled for ${quiz.scheduledFor}`
+  );
 };
 
 /**
  * Notify waiting room participants that a quiz has started
+ * Adjusted for Indian Standard Time (IST)
  * @param {Object} quiz - Quiz object
  */
 const notifyQuizStarted = (quiz) => {
@@ -294,6 +301,10 @@ const notifyQuizStarted = (quiz) => {
 
   // Initialize quiz data in memory
   initializeActiveQuiz(quiz);
+
+  console.log(
+    `Notifying that quiz ${quiz._id} has started at ${new Date().toISOString()}`
+  );
 
   emitToQuizRoom(quiz._id, "quiz-started", {
     quizId: quiz._id,

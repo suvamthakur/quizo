@@ -15,7 +15,7 @@ const WaitingRoom = () => {
   const [socket, setSocket] = useState(null);
   const [countdown, setCountdown] = useState(null);
 
-  // Format date for display
+  // Format date for display in Indian Standard Time (IST)
   const formatDate = (dateString) => {
     const options = {
       year: "numeric",
@@ -24,14 +24,29 @@ const WaitingRoom = () => {
       hour: "2-digit",
       minute: "2-digit",
       hour12: true,
+      timeZone: "Asia/Kolkata", // Explicitly set to Indian time zone
     };
-    return new Date(dateString).toLocaleString(undefined, options);
+    return new Date(dateString).toLocaleString("en-IN", options);
+  };
+
+  // Convert server time to Indian Standard Time (IST)
+  const convertToIST = (dateString) => {
+    // Create a date object from the server time
+    const serverDate = new Date(dateString);
+
+    // Create a date string in ISO format with the IST timezone identifier
+    // This ensures the date is interpreted in the Indian time zone
+    const istDateString = new Date(
+      serverDate.toLocaleString("en-US", { timeZone: "Asia/Kolkata" })
+    );
+
+    return istDateString;
   };
 
   // Calculate time remaining until quiz starts
   const calculateTimeRemaining = (scheduledTime) => {
     const now = new Date();
-    const scheduled = new Date(scheduledTime);
+    const scheduled = convertToIST(scheduledTime);
     const diff = scheduled - now;
 
     if (diff <= 0) {

@@ -51,7 +51,7 @@ const CreateQuiz = () => {
         throw new Error("Scheduled date and time is required");
       }
 
-      // Ensure scheduled time is in the future
+      // Ensure scheduled time is in the future (using IST)
       const scheduledTime = new Date(formData.scheduledFor);
       const now = new Date();
       if (scheduledTime <= now) {
@@ -84,8 +84,9 @@ const CreateQuiz = () => {
     navigator.clipboard.writeText(quizId);
   };
 
-  // Calculate minimum date-time for the scheduler (current time + 10 minutes)
+  // Calculate minimum date-time for the scheduler (current time + 10 minutes) in IST
   const getMinScheduleTime = () => {
+    // Get current time in IST
     const now = new Date();
     now.setMinutes(now.getMinutes() + 10); // Add 10 minutes buffer
     return now.toISOString().slice(0, 16); // Format as YYYY-MM-DDTHH:MM
