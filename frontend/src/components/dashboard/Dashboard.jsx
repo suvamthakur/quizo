@@ -7,8 +7,11 @@ const Dashboard = () => {
   const { user, loading, error, logout } = useAuth();
   const navigate = useNavigate();
   const [stats, setStats] = useState({
-    quizzesTaken: 0,
+    totalParticipated: 0,
+    totalCreated: 0,
     averageScore: 0,
+    totalQuestionsAnswered: 0,
+    correctAnswers: 0,
   });
   const [recentActivity, setRecentActivity] = useState([]);
   const [loadingStats, setLoadingStats] = useState(false);
@@ -30,7 +33,7 @@ const Dashboard = () => {
       if (response.data.success) {
         const { stats, recentActivity } = response.data.data;
         setStats(stats);
-        setRecentActivity(recentActivity);
+        setRecentActivity(recentActivity || []);
       } else {
         throw new Error("Failed to fetch user statistics");
       }
@@ -39,8 +42,11 @@ const Dashboard = () => {
       setStatsError("Failed to load statistics. Please try again later.");
       // Set default values in case of error
       setStats({
-        quizzesTaken: 0,
+        totalParticipated: 0,
+        totalCreated: 0,
         averageScore: 0,
+        totalQuestionsAnswered: 0,
+        correctAnswers: 0,
       });
       setRecentActivity([]);
     } finally {
@@ -133,10 +139,18 @@ const Dashboard = () => {
                           <div className="mt-4 grid grid-cols-2 gap-4">
                             <div className="bg-indigo-50 dark:bg-indigo-900/30 p-4 rounded-lg text-center">
                               <p className="text-sm text-gray-500 dark:text-gray-400">
-                                Quizzes Taken
+                                Quizzes Participated
                               </p>
                               <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
-                                {stats.quizzesTaken}
+                                {stats.totalParticipated}
+                              </p>
+                            </div>
+                            <div className="bg-purple-50 dark:bg-purple-900/30 p-4 rounded-lg text-center">
+                              <p className="text-sm text-gray-500 dark:text-gray-400">
+                                Quizzes Created
+                              </p>
+                              <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+                                {stats.totalCreated}
                               </p>
                             </div>
                             <div className="bg-green-50 dark:bg-green-900/30 p-4 rounded-lg text-center">
@@ -145,6 +159,14 @@ const Dashboard = () => {
                               </p>
                               <p className="text-2xl font-bold text-green-600 dark:text-green-400">
                                 {stats.averageScore}%
+                              </p>
+                            </div>
+                            <div className="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-lg text-center">
+                              <p className="text-sm text-gray-500 dark:text-gray-400">
+                                Correct Answers
+                              </p>
+                              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                                {stats.correctAnswers}/{stats.totalQuestionsAnswered}
                               </p>
                             </div>
                           </div>

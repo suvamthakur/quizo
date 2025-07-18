@@ -122,6 +122,17 @@ Authorization: Bearer jwt_token
 }
 ```
 
+## Quiz APIs
+
+1. `POST /api/quiz/create` - Create a new quiz
+2. `POST /api/quiz/join` - Join a quiz waiting room
+3. `POST /api/quiz/start/:id` - Start a quiz manually (admin or creator only)
+4. `POST /api/quiz/submit-answer` - Submit an answer to a quiz question
+5. `GET /api/quiz/user-stats` - Get quiz statistics for the current user
+6. `GET /api/quiz/my-scheduled-quizzes` - Get all scheduled quizzes created by the current user
+7. `GET /api/quiz/my-completed-quizzes` - Get all completed quizzes that the user has participated in
+8. `GET /api/quiz/:id/current-question` - Get the current question for a quiz
+
 ## Setting Up in Postman
 
 1. Create a new collection named "Live Quiz App"

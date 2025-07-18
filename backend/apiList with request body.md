@@ -1,3 +1,4 @@
+```
 # Authentication API List with Request Body Examples
 
 ## Base URL
@@ -198,6 +199,49 @@ Authorization: Bearer jwt_token
   - `401 Unauthorized`: No token or invalid token
   - `429 Too Many Requests`: Rate limit exceeded (max 5 quizzes per hour)
 
+### 2. Get My Scheduled Quizzes
+
+- **URL**: `/quiz/my-scheduled-quizzes`
+- **Method**: `GET`
+- **Description**: Get all scheduled quizzes created by the current user
+- **Headers**:
+
+```
+Authorization: Bearer jwt_token
+```
+
+- **Response**:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "quizId": "60d21b4667d0d01ce8b3e369",
+      "title": "JavaScript Fundamentals",
+      "topicName": "Programming",
+      "numberOfQuestions": 10,
+      "difficulty": "medium",
+      "totalTimeLimit": 300,
+      "scheduledFor": "2023-12-31T12:00:00.000Z"
+    },
+    {
+      "quizId": "60d21b4667d0d01ce8b3e370",
+      "title": "React Basics",
+      "topicName": "Web Development",
+      "numberOfQuestions": 5,
+      "difficulty": "easy",
+      "totalTimeLimit": 150,
+      "scheduledFor": "2024-01-15T15:30:00.000Z"
+    }
+  ]
+}
+```
+
+- **Error Responses**:
+  - `401 Unauthorized`: No token or invalid token
+  - `500 Internal Server Error`: Server error
+
 ## Setting Up in Postman
 
 ### Collection Setup
@@ -284,5 +328,51 @@ if (pm.response.code === 200 || pm.response.code === 201) {
   "difficulty": "medium",
   "timePerQuestion": 30,
   "scheduledFor": "2023-12-31T12:00:00Z"
+}
+```
+
+#### 6. Get My Scheduled Quizzes
+
+- Method: GET
+- URL: {{baseUrl}}/quiz/my-scheduled-quizzes
+- Authorization:
+  - Type: Bearer Token
+  - Token: {{token}}
+
+#### 7. Get My Completed Quizzes
+
+- Method: GET
+- URL: {{baseUrl}}/quiz/my-completed-quizzes
+- Authorization:
+  - Type: Bearer Token
+  - Token: {{token}}
+- Success Response:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "quizId": "60d21b4667d0d8992e610c85",
+      "topicName": "JavaScript Fundamentals",
+      "numberOfQuestions": 10,
+      "difficulty": "medium",
+      "totalTimeLimit": 600,
+      "scheduledFor": "2023-06-15T14:00:00.000Z",
+      "totalScore": 85,
+      "correctAnswers": 8,
+      "incorrectAnswers": 2,
+      "completedAt": "2023-06-15T14:45:30.000Z"
+    }
+  ]
+}
+```
+
+- Error Response:
+
+```json
+{
+  "success": false,
+  "message": "Server error"
 }
 ```
