@@ -46,11 +46,15 @@ export const authAPI = {
 
 // Quiz API calls
 export const quizAPI = {
-  createQuiz: (quizData) => api.post("/quiz", quizData),
-  joinQuiz: (quizId) => api.post(`/quiz/${quizId}/join`),
-  startQuiz: (quizId) => api.post(`/quiz/${quizId}/start`),
-  submitAnswer: (quizId, answerData) =>
-    api.post(`/quiz/${quizId}/answer`, answerData),
+  createQuiz: (quizData) => api.post("/quiz/create", quizData),
+  // joinQuiz: (quizId) => api.post(`/quiz/${quizId}/join`),
+  joinQuiz: (quizId) => api.post("/quiz/join", { quizId }),
+  // startQuiz: (quizId) => api.post(`/quiz/${quizId}/start`),
+  startQuiz: (quizId) => api.post(`/quiz/start/${quizId}`),
+  // submitAnswer: (quizId, answerData) =>
+  //   api.post(`/quiz/${quizId}/answer`, answerData),
+
+  submitAnswer: (answerData) => api.post("/quiz/submit-answer", answerData),
   getCurrentQuestion: (quizId) => api.get(`/quiz/${quizId}/current-question`),
   getUserStats: () => api.get("/quiz/user-stats"),
   getCompletedQuizzes: () => api.get("/quiz/completed"),

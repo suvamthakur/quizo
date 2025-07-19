@@ -309,7 +309,7 @@ const Quizzes = () => {
                         {quiz.incorrectAnswers}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white transition-colors duration-200">
-                        {formatDate(quiz.completedAt)}
+                        {formatDate(quiz.createdAt)}
                       </td>
                     </tr>
                   ))}
