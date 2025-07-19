@@ -9,8 +9,11 @@ const Dashboard = () => {
   const { user, loading, error, logout } = useAuth();
   const navigate = useNavigate();
   const [stats, setStats] = useState({
-    quizzesTaken: 0,
+    totalParticipated: 0,
+    totalCreated: 0,
     averageScore: 0,
+    totalQuestionsAnswered: 0,
+    correctAnswers: 0,
   });
   const [recentActivity, setRecentActivity] = useState([]);
   const [loadingStats, setLoadingStats] = useState(false);
@@ -33,7 +36,7 @@ const Dashboard = () => {
       if (response.data.success) {
         const { stats, recentActivity } = response.data.data;
         setStats(stats);
-        setRecentActivity(recentActivity);
+        setRecentActivity(recentActivity || []);
       } else {
         throw new Error("Failed to fetch user statistics");
       }
@@ -42,8 +45,11 @@ const Dashboard = () => {
       setStatsError("Failed to load statistics. Please try again later.");
       // Set default values in case of error
       setStats({
-        quizzesTaken: 0,
+        totalParticipated: 0,
+        totalCreated: 0,
         averageScore: 0,
+        totalQuestionsAnswered: 0,
+        correctAnswers: 0,
       });
       setRecentActivity([]);
     } finally {

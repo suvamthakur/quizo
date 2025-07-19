@@ -1,10 +1,13 @@
+```
 # Authentication API List with Request Body Examples
 
 ## Base URL
 
 ```
+
 http://localhost:5000/api
-```
+
+````
 
 ## Authentication APIs
 
@@ -21,7 +24,7 @@ http://localhost:5000/api
   "email": "test@example.com",
   "password": "password123"
 }
-```
+````
 
 - **Response**:
 
