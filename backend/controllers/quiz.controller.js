@@ -20,7 +20,14 @@ exports.getUserQuizStats = async (req, res, next) => {
       user: userId,
       status: "completed",
     })
-      .populate("quiz", "title")
+      .populate([
+        {
+          path: "quiz",
+          populate: {
+            path: "questions",
+          },
+        },
+      ])
       .sort({ completedAt: -1 })
       .lean({ virtuals: true }); // Include virtuals with lean query
 
@@ -55,7 +62,7 @@ exports.getUserQuizStats = async (req, res, next) => {
     );
 
     // Format recent activity (last 5 quizzes) with manually calculated scores
-    const recentActivity = results.slice(0, 5).map((result) => {
+    const recentActivity = results.map((result) => {
       // Calculate percentage score manually for each result
       const totalAnswers = result.answers?.length || 0;
       const percentageScore =
@@ -66,10 +73,12 @@ exports.getUserQuizStats = async (req, res, next) => {
       return {
         quizId: result.quiz._id,
         quizTitle: result.quiz.title,
+        topicName: result.quiz.topicName,
         score: percentageScore,
         correctAnswers: result.correctAnswers,
         incorrectAnswers: result.incorrectAnswers,
         completedAt: result.completedAt,
+        noOfQuestions: result.quiz.questions.length,
       };
     });
 
@@ -678,4 +687,97 @@ const processAnswer = async (answerData, username) => {
     success: true,
     isCorrect,
   };
+};
+
+/**
+ * Get all completed quizzes for the current user
+ * @route GET /api/quiz/completed
+ * @access Private
+ */
+exports.getCompletedQuizzes = async (req, res, next) => {
+  try {
+    const userId = req.user._id;
+
+    // Find all results where the user has completed quizzes
+    const results = await Result.find({
+      user: userId,
+      status: "completed",
+    })
+      .populate({
+        path: "quiz",
+        select:
+          "title topicName questions difficulty totalTimeLimit scheduledFor",
+      })
+      .sort({ completedAt: -1 })
+      .lean({ virtuals: true });
+
+    // Format the response data
+    const completedQuizzes = results.map((result) => {
+      // Calculate percentage score
+      const totalAnswers = result.answers?.length || 0;
+      const percentageScore =
+        totalAnswers > 0
+          ? Math.round((result.correctAnswers / totalAnswers) * 100)
+          : 0;
+
+      return {
+        quizId: result.quiz._id,
+        topicName: result.quiz.topicName,
+        numberOfQuestions: result.quiz.questions.length,
+        difficulty: result.quiz.difficulty,
+        totalTimeLimit: result.quiz.totalTimeLimit,
+        scheduledFor: result.quiz.scheduledFor,
+        totalScore: percentageScore,
+        correctAnswers: result.correctAnswers,
+        incorrectAnswers: result.incorrectAnswers,
+        completedAt: result.completedAt,
+      };
+    });
+
+    res.status(200).json({
+      success: true,
+      data: completedQuizzes,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Get all scheduled quizzes for the current user
+ * @route GET /api/quiz/scheduled
+ * @access Private
+ */
+exports.getScheduledQuizzes = async (req, res, next) => {
+  try {
+    const userId = req.user._id;
+
+    // Find all quizzes where status is scheduled and user is a participant
+    const scheduledQuizzes = await Quiz.find({
+      status: "scheduled",
+      "participants.user": userId,
+    })
+      .select("_id topicName questions difficulty totalTimeLimit scheduledFor")
+      .sort({ scheduledFor: 1 })
+      .lean({ virtuals: true });
+
+    // Format the response data
+    const formattedQuizzes = scheduledQuizzes.map((quiz) => {
+      return {
+        quizId: quiz._id,
+        topicName: quiz.topicName,
+        numberOfQuestions: quiz.questions.length,
+        difficulty: quiz.difficulty,
+        totalTimeLimit: quiz.totalTimeLimit,
+        scheduledFor: quiz.scheduledFor,
+      };
+    });
+
+    res.status(200).json({
+      success: true,
+      data: formattedQuizzes,
+    });
+  } catch (error) {
+    next(error);
+  }
 };

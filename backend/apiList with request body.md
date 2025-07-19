@@ -198,6 +198,74 @@ Authorization: Bearer jwt_token
   - `401 Unauthorized`: No token or invalid token
   - `429 Too Many Requests`: Rate limit exceeded (max 5 quizzes per hour)
 
+### 2. Get Completed Quizzes
+
+- **URL**: `/quiz/completed`
+- **Method**: `GET`
+- **Description**: Get all completed quizzes for the current user
+- **Headers**:
+
+```
+Authorization: Bearer jwt_token
+```
+
+- **Response**:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "quizId": "quiz_id_here",
+      "topicName": "Programming",
+      "numberOfQuestions": 10,
+      "difficulty": "medium",
+      "totalTimeLimit": 300,
+      "scheduledFor": "2023-12-31T12:00:00Z",
+      "totalScore": 85,
+      "correctAnswers": 8,
+      "incorrectAnswers": 2,
+      "completedAt": "2023-12-31T12:30:00Z"
+    }
+  ]
+}
+```
+
+- **Error Responses**:
+  - `401 Unauthorized`: No token or invalid token
+
+### 3. Get Scheduled Quizzes
+
+- **URL**: `/quiz/scheduled`
+- **Method**: `GET`
+- **Description**: Get all scheduled quizzes for the current user
+- **Headers**:
+
+```
+Authorization: Bearer jwt_token
+```
+
+- **Response**:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "quizId": "quiz_id_here",
+      "topicName": "Programming",
+      "numberOfQuestions": 10,
+      "difficulty": "medium",
+      "totalTimeLimit": 300,
+      "scheduledFor": "2023-12-31T12:00:00Z"
+    }
+  ]
+}
+```
+
+- **Error Responses**:
+  - `401 Unauthorized`: No token or invalid token
+
 ## Setting Up in Postman
 
 ### Collection Setup
@@ -286,3 +354,19 @@ if (pm.response.code === 200 || pm.response.code === 201) {
   "scheduledFor": "2023-12-31T12:00:00Z"
 }
 ```
+
+#### 6. Get Completed Quizzes
+
+- Method: GET
+- URL: {{baseUrl}}/quiz/completed
+- Authorization:
+  - Type: Bearer Token
+  - Token: {{token}}
+
+#### 7. Get Scheduled Quizzes
+
+- Method: GET
+- URL: {{baseUrl}}/quiz/scheduled
+- Authorization:
+  - Type: Bearer Token
+  - Token: {{token}}
