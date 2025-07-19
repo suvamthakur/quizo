@@ -9,7 +9,7 @@ const { io } = require("../services/socket.service");
  * @route GET /api/quiz/user-stats
  * @access Private
  */
-const getUserQuizStats = async (req, res) => {
+exports.getUserQuizStats = async (req, res) => {
   try {
     const userId = req.user.id;
 
@@ -108,7 +108,7 @@ const getUserQuizStats = async (req, res) => {
  * @route POST /api/quiz/create
  * @access Private
  */
-const createQuiz = async (req, res) => {
+exports.createQuiz = async (req, res) => {
   try {
     const {
       title,
@@ -227,7 +227,7 @@ const createQuiz = async (req, res) => {
  * @route GET /api/quiz/my-scheduled-quizzes
  * @access Private
  */
-const getMyScheduledQuizzes = async (req, res) => {
+exports.getMyScheduledQuizzes = async (req, res) => {
   try {
     const userId = req.user.id;
 
@@ -270,7 +270,7 @@ const getMyScheduledQuizzes = async (req, res) => {
  * @route GET /api/quiz/my-completed-quizzes
  * @access Private
  */
-const getMyCompletedQuizzes = async (req, res) => {
+exports.getMyCompletedQuizzes = async (req, res) => {
   try {
     const userId = req.user.id;
 
@@ -322,7 +322,7 @@ const getMyCompletedQuizzes = async (req, res) => {
  * @route POST /api/quiz/join
  * @access Private
  */
-const joinQuiz = async (req, res) => {
+exports.joinQuiz = async (req, res) => {
   try {
     const { quizId, accessCode } = req.body;
 
@@ -457,7 +457,7 @@ const joinQuiz = async (req, res) => {
  * @route POST /api/quiz/start/:id
  * @access Private
  */
-const startQuiz = async (req, res) => {
+exports.startQuiz = async (req, res) => {
   try {
     const quizId = req.params.id;
 
@@ -532,7 +532,7 @@ const startQuiz = async (req, res) => {
  * @route POST /api/quiz/submit-answer
  * @access Private
  */
-const submitAnswer = async (req, res) => {
+exports.submitAnswer = async (req, res) => {
   try {
     const { quizId, questionIndex, selectedOption } = req.body;
 
@@ -643,7 +643,7 @@ const submitAnswer = async (req, res) => {
  * @route GET /api/quiz/:id/current-question
  * @access Private
  */
-const getCurrentQuestion = async (req, res) => {
+exports.getCurrentQuestion = async (req, res) => {
   try {
     const quizId = req.params.id;
 
@@ -724,7 +724,7 @@ const getCurrentQuestion = async (req, res) => {
  * @param {string} username - Username
  * @returns {Object} - Result object
  */
-const processAnswer = async (answerData, username) => {
+exports.processAnswer = async (answerData, username) => {
   const { quizId, questionIndex, optionId, userId } = answerData;
 
   // Get quiz data from memory
