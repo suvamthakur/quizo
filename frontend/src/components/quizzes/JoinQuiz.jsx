@@ -37,25 +37,25 @@ const JoinQuiz = () => {
 
   return (
     <div className="max-w-md mx-auto">
-      <h1 className="text-2xl font-semibold text-gray-900 dark:text-white transition-colors duration-200 mb-6">
+      <h1 className="text-2xl font-semibold text-primary mb-6">
         Join a Quiz
       </h1>
 
-      <div className="bg-white dark:bg-gray-800 shadow sm:rounded-lg transition-colors duration-200">
+      <div className="modern-card sm:rounded-lg">
         <div className="px-4 py-5 sm:p-6">
-          <h3 className="text-lg leading-6 font-medium text-gray-900 dark:text-white transition-colors duration-200">
+          <h3 className="text-lg leading-6 font-medium text-primary">
             Enter Quiz ID
           </h3>
-          <div className="mt-2 max-w-xl text-sm text-gray-500 dark:text-gray-400 transition-colors duration-200">
+          <div className="mt-2 max-w-xl text-sm text-secondary">
             <p>Enter the Quiz ID provided by the quiz creator to join a quiz.</p>
           </div>
 
           {error && (
-            <div className="mt-4 rounded-md bg-red-50 dark:bg-red-900 p-4 transition-colors duration-200">
+            <div className="mt-4 rounded-md bg-error-50 dark:bg-error-900/30 p-4 theme-transition">
               <div className="flex">
                 <div className="flex-shrink-0">
                   <svg
-                    className="h-5 w-5 text-red-400 dark:text-red-300 transition-colors duration-200"
+                    className="h-5 w-5 text-error-light dark:text-error-dark theme-transition"
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 20 20"
                     fill="currentColor"
@@ -69,7 +69,7 @@ const JoinQuiz = () => {
                   </svg>
                 </div>
                 <div className="ml-3">
-                  <h3 className="text-sm font-medium text-red-800 dark:text-red-200 transition-colors duration-200">
+                  <h3 className="text-sm font-medium text-error-light dark:text-error-dark theme-transition">
                     {error}
                   </h3>
                 </div>
@@ -88,7 +88,7 @@ const JoinQuiz = () => {
                 id="quizId"
                 value={quizId}
                 onChange={(e) => setQuizId(e.target.value)}
-                className="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
+                className="modern-input block w-full sm:text-sm"
                 placeholder="Enter Quiz ID"
                 required
               />
@@ -97,7 +97,7 @@ const JoinQuiz = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="modern-button disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>
@@ -114,7 +114,7 @@ const JoinQuiz = () => {
               <button
                 type="button"
                 onClick={() => navigate('/quizzes')}
-                className="ml-3 bg-white dark:bg-gray-700 py-2 px-4 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
+                className="ml-3 modern-button-secondary"
               >
                 Cancel
               </button>

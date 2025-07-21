@@ -93,17 +93,17 @@ const CreateQuiz = () => {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <h1 className="text-2xl font-semibold text-gray-900 dark:text-white transition-colors duration-200 mb-6">
+      <h1 className="text-2xl font-semibold text-primary mb-6">
         Create a Quiz
       </h1>
 
       {success && quizId ? (
-        <div className="bg-white dark:bg-gray-800 shadow sm:rounded-lg transition-colors duration-200">
+        <div className="modern-card sm:rounded-lg">
           <div className="px-4 py-5 sm:p-6">
-            <h3 className="text-lg leading-6 font-medium text-gray-900 dark:text-white transition-colors duration-200">
+            <h3 className="text-lg leading-6 font-medium text-primary">
               Quiz Created Successfully!
             </h3>
-            <div className="mt-2 max-w-xl text-sm text-gray-500 dark:text-gray-400 transition-colors duration-200">
+            <div className="mt-2 max-w-xl text-sm text-secondary">
               <p>
                 Your quiz has been created and scheduled. Share the Quiz ID with
                 participants so they can join.
@@ -115,12 +115,12 @@ const CreateQuiz = () => {
                   type="text"
                   readOnly
                   value={quizId}
-                  className="flex-1 min-w-0 block w-full px-3 py-2 rounded-md border border-gray-300 dark:border-gray-600 shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
+                  className="modern-input flex-1 min-w-0 block w-full"
                 />
                 <button
                   type="button"
                   onClick={handleCopyQuizId}
-                  className="ml-3 inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
+                  className="modern-button ml-3 inline-flex items-center"
                 >
                   <svg
                     className="-ml-1 mr-2 h-5 w-5"
@@ -143,7 +143,7 @@ const CreateQuiz = () => {
                 <button
                   type="button"
                   onClick={() => navigate("/quizzes")}
-                  className="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
+                  className="modern-button inline-flex items-center"
                 >
                   Back to Quizzes
                 </button>
@@ -154,14 +154,14 @@ const CreateQuiz = () => {
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="space-y-6 bg-white dark:bg-gray-800 shadow px-4 py-5 sm:rounded-lg sm:p-6 transition-colors duration-200"
+          className="space-y-6 modern-card px-4 py-5 sm:rounded-lg sm:p-6"
         >
           {error && (
-            <div className="rounded-md bg-red-50 dark:bg-red-900 p-4 transition-colors duration-200">
+            <div className="rounded-md bg-error-50 dark:bg-error-900/30 p-4 theme-transition">
               <div className="flex">
                 <div className="flex-shrink-0">
                   <svg
-                    className="h-5 w-5 text-red-400 dark:text-red-300 transition-colors duration-200"
+                    className="h-5 w-5 text-error-light dark:text-error-dark theme-transition"
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 20 20"
                     fill="currentColor"
@@ -175,7 +175,7 @@ const CreateQuiz = () => {
                   </svg>
                 </div>
                 <div className="ml-3">
-                  <h3 className="text-sm font-medium text-red-800 dark:text-red-200 transition-colors duration-200">
+                  <h3 className="text-sm font-medium text-error-light dark:text-error-dark theme-transition">
                     {error}
                   </h3>
                 </div>
@@ -187,7 +187,7 @@ const CreateQuiz = () => {
             <div className="sm:col-span-6">
               <label
                 htmlFor="title"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+                className="block text-sm font-medium text-secondary"
               >
                 Quiz Title
               </label>
@@ -198,7 +198,7 @@ const CreateQuiz = () => {
                   id="title"
                   value={formData.title}
                   onChange={handleChange}
-                  className="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
+                  className="modern-input block w-full sm:text-sm"
                   placeholder="Enter a title for your quiz"
                   required
                 />
@@ -208,7 +208,7 @@ const CreateQuiz = () => {
             <div className="sm:col-span-3">
               <label
                 htmlFor="category"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+                className="block text-sm font-medium text-secondary"
               >
                 Category
               </label>
@@ -218,7 +218,7 @@ const CreateQuiz = () => {
                   name="category"
                   value={formData.category}
                   onChange={handleChange}
-                  className="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
+                  className="modern-input block w-full sm:text-sm"
                   required
                 >
                   <option value="Topic">Based on Topic</option>
@@ -230,7 +230,7 @@ const CreateQuiz = () => {
             <div className="sm:col-span-3">
               <label
                 htmlFor="topicName"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+                className="block text-sm font-medium text-secondary"
               >
                 {formData.category === "Book" ? "Book Title" : "Topic Name"}{" "}
               </label>
@@ -241,7 +241,7 @@ const CreateQuiz = () => {
                   id="topicName"
                   value={formData.topicName}
                   onChange={handleChange}
-                  className="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
+                  className="modern-input block w-full sm:text-sm"
                   placeholder={
                     formData.category === "Book"
                       ? "Enter book title"
@@ -254,7 +254,7 @@ const CreateQuiz = () => {
             <div className="sm:col-span-6">
               <label
                 htmlFor="topicDescription"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+                className="block text-sm font-medium text-secondary"
               >
                 Description (Optional)
               </label>
@@ -265,7 +265,7 @@ const CreateQuiz = () => {
                   rows="3"
                   value={formData.topicDescription}
                   onChange={handleChange}
-                  className="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
+                  className="modern-input block w-full sm:text-sm"
                   placeholder="Describe the topic"
                 ></textarea>
               </div>
@@ -274,7 +274,7 @@ const CreateQuiz = () => {
             <div className="sm:col-span-3">
               <label
                 htmlFor="numberOfQuestions"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+                className="block text-sm font-medium text-secondary"
               >
                 Number of Questions
               </label>
@@ -287,7 +287,7 @@ const CreateQuiz = () => {
                   max="20"
                   value={formData.numberOfQuestions}
                   onChange={handleChange}
-                  className="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
+                  className="modern-input block w-full sm:text-sm"
                   required
                 />
               </div>
@@ -296,7 +296,7 @@ const CreateQuiz = () => {
             <div className="sm:col-span-3">
               <label
                 htmlFor="difficulty"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+                className="block text-sm font-medium text-secondary"
               >
                 Difficulty
               </label>
@@ -306,7 +306,7 @@ const CreateQuiz = () => {
                   name="difficulty"
                   value={formData.difficulty}
                   onChange={handleChange}
-                  className="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
+                  className="modern-input block w-full sm:text-sm"
                   required
                 >
                   <option value="easy">Easy</option>
@@ -319,7 +319,7 @@ const CreateQuiz = () => {
             <div className="sm:col-span-3">
               <label
                 htmlFor="timePerQuestion"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+                className="block text-sm font-medium text-secondary"
               >
                 Time Per Question (seconds)
               </label>
@@ -332,7 +332,7 @@ const CreateQuiz = () => {
                   max="300"
                   value={formData.timePerQuestion}
                   onChange={handleChange}
-                  className="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
+                  className="modern-input block w-full sm:text-sm"
                   required
                 />
               </div>
@@ -341,7 +341,7 @@ const CreateQuiz = () => {
             <div className="sm:col-span-3">
               <label
                 htmlFor="scheduledFor"
-                className="block text-sm font-medium text-gray-700 dark:text-gray-300 transition-colors duration-200"
+                className="block text-sm font-medium text-secondary"
               >
                 Scheduled Date & Time
               </label>
@@ -353,11 +353,11 @@ const CreateQuiz = () => {
                   min={getMinScheduleTime()}
                   value={formData.scheduledFor}
                   onChange={handleChange}
-                  className="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-colors duration-200"
+                  className="modern-input block w-full sm:text-sm"
                   required
                 />
               </div>
-              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400 transition-colors duration-200">
+              <p className="mt-2 text-sm text-secondary">
                 Schedule at least 10 minutes in the future to allow participants
                 to join.
               </p>
@@ -369,14 +369,14 @@ const CreateQuiz = () => {
               <button
                 type="button"
                 onClick={() => navigate("/quizzes")}
-                className="bg-white dark:bg-gray-700 py-2 px-4 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
+                className="modern-button-secondary"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="modern-button ml-3 inline-flex justify-center disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>
