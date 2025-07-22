@@ -96,7 +96,7 @@ const Quizzes = () => {
           </p>
           <Link
             to="/quizzes/create"
-            className="modern-button inline-flex items-center px-4 py-2 text-sm font-medium"
+            className="modern-button inline-flex items-center px-4 py-2 text-sm font-medium text-white dark:text-white theme-transition"
           >
             Create Quiz
           </Link>
@@ -111,7 +111,7 @@ const Quizzes = () => {
           </p>
           <Link
             to="/quizzes/join"
-            className="modern-button inline-flex items-center px-4 py-2 text-sm font-medium"
+            className="modern-button inline-flex items-center px-4 py-2 text-sm font-medium text-white dark:text-white theme-transition"
           >
             Join Quiz
           </Link>

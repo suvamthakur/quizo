@@ -512,7 +512,7 @@ const ActiveQuiz = () => {
                     onClick={() => handleOptionSelect(option._id)}
                     className={`p-4 border rounded-lg cursor-pointer theme-transition ${
                       selectedOption === option._id
-                        ? "border-primary-500 bg-primary-50/80 dark:bg-primary-900/20 dark:border-primary-400"
+                        ? "border-primary-500 bg-primary-50/80 dark:bg-primary-900/20 dark:border-primary-400 ring-2 ring-primary-500 dark:ring-primary-400 ring-offset-1 dark:ring-offset-gray-800"
                         : "border-primary-200 dark:border-primary-700 hover:border-primary-300 dark:hover:border-primary-600"
                     }`}
                   >
