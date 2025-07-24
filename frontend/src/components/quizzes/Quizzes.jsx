@@ -81,9 +81,7 @@ const Quizzes = () => {
 
   return (
     <div className="bg-app theme-transition">
-      <h1 className="text-2xl font-semibold text-primary mb-6">
-        Quizzes
-      </h1>
+      <h1 className="text-2xl font-semibold text-primary mb-6">Quizzes</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="modern-card p-6">
@@ -96,22 +94,20 @@ const Quizzes = () => {
           </p>
           <Link
             to="/quizzes/create"
-            className="modern-button inline-flex items-center px-4 py-2 text-sm font-medium text-white dark:text-white theme-transition"
+            className="modern-button inline-flex items-center px-4 py-2 text-sm font-medium text-white hover:!text-white dark:text-white dark:hover:!text-white theme-transition"
           >
             Create Quiz
           </Link>
         </div>
 
         <div className="modern-card p-6">
-          <h2 className="text-lg font-medium text-primary mb-4">
-            Join a Quiz
-          </h2>
+          <h2 className="text-lg font-medium text-primary mb-4">Join a Quiz</h2>
           <p className="text-secondary mb-4">
             Join an existing quiz using a quiz ID provided by the quiz creator.
           </p>
           <Link
             to="/quizzes/join"
-            className="modern-button inline-flex items-center px-4 py-2 text-sm font-medium text-white dark:text-white theme-transition"
+            className="modern-button inline-flex items-center px-4 py-2 text-sm font-medium text-white hover:!text-white dark:text-white dark:hover:!text-white theme-transition"
           >
             Join Quiz
           </Link>
@@ -180,7 +176,10 @@ const Quizzes = () => {
                 </thead>
                 <tbody className="bg-card divide-y divide-gray-200 dark:divide-gray-700 theme-transition">
                   {scheduledQuizzes.map((quiz) => (
-                    <tr key={quiz.quizId} className="hover:bg-primary-50/30 dark:hover:bg-primary-900/10 theme-transition">
+                    <tr
+                      key={quiz.quizId}
+                      className="hover:bg-primary-50/30 dark:hover:bg-primary-900/10 theme-transition"
+                    >
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary">
                         {quiz.quizId}
                       </td>
@@ -286,7 +285,10 @@ const Quizzes = () => {
                 </thead>
                 <tbody className="bg-card divide-y divide-gray-200 dark:divide-gray-700 theme-transition">
                   {completedQuizzes.map((quiz) => (
-                    <tr key={quiz.quizId} className="hover:bg-primary-50/30 dark:hover:bg-primary-900/10 theme-transition">
+                    <tr
+                      key={quiz.quizId}
+                      className="hover:bg-primary-50/30 dark:hover:bg-primary-900/10 theme-transition"
+                    >
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary">
                         {quiz.quizId}
                       </td>

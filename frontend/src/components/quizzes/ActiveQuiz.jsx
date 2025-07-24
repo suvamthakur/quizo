@@ -184,9 +184,7 @@ const ActiveQuiz = () => {
   if (!currentQuestion && !quizCompleted && !error) {
     return (
       <div className="max-w-4xl mx-auto text-center py-12">
-        <h2 className="text-xl font-semibold text-primary">
-          Loading quiz...
-        </h2>
+        <h2 className="text-xl font-semibold text-primary">Loading quiz...</h2>
         <div className="mt-4">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500 dark:border-primary-400 theme-transition mx-auto"></div>
         </div>
@@ -198,17 +196,12 @@ const ActiveQuiz = () => {
   if (error) {
     return (
       <div className="max-w-3xl mx-auto text-center py-12">
-        <h2 className="text-xl font-semibold text-primary">
-          Error
-        </h2>
+        <h2 className="text-xl font-semibold text-primary">Error</h2>
         <p className="mt-2 text-error-light dark:text-error-dark theme-transition">
           {error}
         </p>
         <div className="mt-6">
-          <button
-            onClick={handleExitQuiz}
-            className="modern-button"
-          >
+          <button onClick={handleExitQuiz} className="modern-button">
             Back to Quizzes
           </button>
         </div>
@@ -455,15 +448,15 @@ const ActiveQuiz = () => {
                       </div>
 
                       {question.explanation && (
-                          <div className="mt-4 p-3 bg-info-50 dark:bg-info-900/20 rounded-lg theme-transition">
-                            <h5 className="text-sm font-medium text-info-light dark:text-info-dark mb-1 theme-transition">
-                              Explanation:
-                            </h5>
-                            <p className="text-sm text-info-light dark:text-info-dark theme-transition">
-                              {question.explanation}
-                            </p>
-                          </div>
-                        )}
+                        <div className="mt-4 p-3 bg-info-50 dark:bg-info-900/20 rounded-lg theme-transition">
+                          <h5 className="text-sm font-medium text-info-light dark:text-info-dark mb-1 theme-transition">
+                            Explanation:
+                          </h5>
+                          <p className="text-sm text-info-light dark:text-info-dark theme-transition">
+                            {question.explanation}
+                          </p>
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -472,10 +465,7 @@ const ActiveQuiz = () => {
           )}
 
         <div className="mt-6 text-center">
-          <button
-            onClick={handleExitQuiz}
-            className="modern-button"
-          >
+          <button onClick={handleExitQuiz} className="modern-button">
             Back to Quizzes
           </button>
         </div>
@@ -521,7 +511,7 @@ const ActiveQuiz = () => {
                         <div
                           className={`h-5 w-5 rounded-full border ${
                             selectedOption === option._id
-                              ? "border-primary-500 bg-primary-500 dark:border-primary-400 dark:bg-primary-400"
+                              ? "border-primary-500 bg-green-500 dark:border-primary-400 dark:bg-green-500"
                               : "border-primary-400 dark:border-primary-500"
                           } theme-transition`}
                         ></div>
@@ -592,14 +582,14 @@ const ActiveQuiz = () => {
                   </dd>
                 </div>
 
-                <div className="bg-primary-50 dark:bg-primary-900/20 px-4 py-5 sm:px-6 theme-transition">
+                {/* <div className="bg-primary-50 dark:bg-primary-900/20 px-4 py-5 sm:px-6 theme-transition">
                   <dt className="text-sm font-medium text-secondary">
                     Answers Submitted
                   </dt>
                   <dd className="mt-1 text-sm text-primary">
                     {statistics.answeredCount} / {statistics.totalParticipants}
                   </dd>
-                </div>
+                </div> */}
 
                 <div className="bg-card px-4 py-5 sm:px-6 theme-transition">
                   <dt className="text-sm font-medium text-secondary">

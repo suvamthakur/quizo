@@ -67,9 +67,7 @@ const Dashboard = () => {
       <div className="flex min-h-screen items-center justify-center bg-app theme-transition">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500 dark:border-primary-400 mx-auto"></div>
-          <p className="mt-4 text-secondary theme-transition">
-            Loading...
-          </p>
+          <p className="mt-4 text-secondary theme-transition">Loading...</p>
         </div>
       </div>
     );
@@ -120,9 +118,7 @@ const Dashboard = () => {
                     <h2 className="text-xl font-semibold text-primary mb-2">
                       Welcome, {user.username}!
                     </h2>
-                    <p className="mt-2 text-secondary">
-                      {user.email}
-                    </p>
+                    <p className="mt-2 text-secondary">{user.email}</p>
 
                     <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Quiz Statistics Card */}
@@ -140,40 +136,43 @@ const Dashboard = () => {
                           </div>
                         ) : (
                           <>
-                            <div className="mt-4 grid grid-cols-2 gap-4">
-                              <div className="bg-primary-50/50 dark:bg-primary-900/20 p-4 rounded-lg text-center shadow-sm">
-                                <p className="text-sm text-secondary mb-1">
-                                  Quizzes Taken
-                                </p>
-                                <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">
-                                  {stats.totalParticipated}
-                                </p>
-                              </div>
-                              <div className="bg-primary-50/50 dark:bg-primary-900/20 p-4 rounded-lg text-center shadow-sm">
+                            <div className="grid grid-cols-2">
+                              <div className="mt-4 grid grid-cols-1 gap-4">
+                                <div className="bg-primary-50/50 dark:bg-primary-900/20 p-4 rounded-lg text-center shadow-sm">
+                                  <p className="text-sm text-secondary mb-1">
+                                    Quizzes Taken
+                                  </p>
+                                  <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">
+                                    {stats.quizzesTaken}
+                                  </p>
+                                </div>
+                                {/* <div className="bg-primary-50/50 dark:bg-primary-900/20 p-4 rounded-lg text-center shadow-sm">
                                 <p className="text-sm text-secondary mb-1">
                                   Quizzes Created
                                 </p>
                                 <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">
                                   {stats.totalCreated}
                                 </p>
+                              </div> */}
                               </div>
-                            </div>
-                            <div className="mt-4 grid grid-cols-2 gap-4">
-                              <div className="bg-primary-50/50 dark:bg-primary-900/20 p-4 rounded-lg text-center shadow-sm">
-                                <p className="text-sm text-secondary mb-1">
-                                  Average Score
-                                </p>
-                                <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">
-                                  {stats.averageScore}%
-                                </p>
-                              </div>
-                              <div className="bg-primary-50/50 dark:bg-primary-900/20 p-4 rounded-lg text-center shadow-sm">
+                              <div className="mt-4 grid grid-cols-1 gap-4">
+                                <div className="bg-primary-50/50 dark:bg-primary-900/20 p-4 rounded-lg text-center shadow-sm">
+                                  <p className="text-sm text-secondary mb-1">
+                                    Average Score
+                                  </p>
+                                  <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">
+                                    {stats.averageScore}%
+                                  </p>
+                                </div>
+                                {/* <div className="bg-primary-50/50 dark:bg-primary-900/20 p-4 rounded-lg text-center shadow-sm">
                                 <p className="text-sm text-secondary mb-1">
                                   Correct Answers
                                 </p>
                                 <p className="text-2xl font-bold text-primary-600 dark:text-primary-400">
-                                  {stats.correctAnswers}/{stats.totalQuestionsAnswered}
+                                  {stats.correctAnswers}/
+                                  {stats.totalQuestionsAnswered}
                                 </p>
+                              </div> */}
                               </div>
                             </div>
 
@@ -252,7 +251,10 @@ const Dashboard = () => {
                                   </p>
                                   <div className="flex justify-between items-center mt-1">
                                     <p className="text-sm text-secondary">
-                                      Score: <span className="text-primary-600 dark:text-primary-400 font-medium">{activity.score}%</span>
+                                      Score:{" "}
+                                      <span className="text-primary-600 dark:text-primary-400 font-medium">
+                                        {activity.score}%
+                                      </span>
                                     </p>
                                     <p className="text-xs text-secondary bg-primary-50 dark:bg-primary-900/20 px-2 py-1 rounded-full">
                                       {new Date(
