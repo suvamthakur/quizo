@@ -154,6 +154,91 @@ Authorization: Bearer jwt_token
 - **Error Responses**:
   - `401 Unauthorized`: No token or invalid token
 
+### 5. Forgot Password
+
+- **URL**: `/auth/forgot-password`
+- **Method**: `POST`
+- **Description**: Send OTP to user's email for password reset
+- **Request Body**:
+
+```json
+{
+  "email": "test@example.com"
+}
+```
+
+- **Response**:
+
+```json
+{
+  "success": true,
+  "message": "OTP sent to email"
+}
+```
+
+- **Error Responses**:
+  - `400 Bad Request`: Please provide an email address
+  - `404 Not Found`: No user found with that email address
+  - `500 Internal Server Error`: Email could not be sent
+
+### 6. Verify OTP
+
+- **URL**: `/auth/verify-otp`
+- **Method**: `POST`
+- **Description**: Verify OTP for password reset
+- **Request Body**:
+
+```json
+{
+  "email": "test@example.com",
+  "otp": "123456"
+}
+```
+
+- **Response**:
+
+```json
+{
+  "success": true,
+  "message": "OTP verified successfully"
+}
+```
+
+- **Error Responses**:
+  - `400 Bad Request`: Please provide email and OTP
+  - `400 Bad Request`: Invalid or expired OTP
+
+### 7. Reset Password
+
+- **URL**: `/auth/reset-password`
+- **Method**: `POST`
+- **Description**: Reset password after OTP verification
+- **Request Body**:
+
+```json
+{
+  "email": "test@example.com",
+  "otp": "123456",
+  "password": "newpassword123",
+  "confirmPassword": "newpassword123"
+}
+```
+
+- **Response**:
+
+```json
+{
+  "success": true,
+  "message": "Password reset successful"
+}
+```
+
+- **Error Responses**:
+  - `400 Bad Request`: Please provide email, OTP, password and confirm password
+  - `400 Bad Request`: Passwords do not match
+  - `400 Bad Request`: Password must be at least 8 characters long
+  - `400 Bad Request`: Invalid or expired OTP
+
 ## Quiz APIs
 
 ### 1. Create Quiz
@@ -373,3 +458,43 @@ if (pm.response.code === 200 || pm.response.code === 201) {
 - Authorization:
   - Type: Bearer Token
   - Token: {{token}}
+
+#### 8. Forgot Password
+
+- Method: POST
+- URL: {{baseUrl}}/auth/forgot-password
+- Body (raw JSON):
+
+```json
+{
+  "email": "test@example.com"
+}
+```
+
+#### 9. Verify OTP
+
+- Method: POST
+- URL: {{baseUrl}}/auth/verify-otp
+- Body (raw JSON):
+
+```json
+{
+  "email": "test@example.com",
+  "otp": "123456"
+}
+```
+
+#### 10. Reset Password
+
+- Method: POST
+- URL: {{baseUrl}}/auth/reset-password
+- Body (raw JSON):
+
+```json
+{
+  "email": "test@example.com",
+  "otp": "123456",
+  "password": "newpassword123",
+  "confirmPassword": "newpassword123"
+}
+```

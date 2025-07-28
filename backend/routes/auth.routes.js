@@ -1,5 +1,13 @@
 const express = require('express');
-const { register, login, getCurrentUser, logout } = require('../controllers/auth.controller');
+const { 
+  register, 
+  login, 
+  getCurrentUser, 
+  logout, 
+  forgotPassword, 
+  verifyOTP, 
+  resetPassword 
+} = require('../controllers/auth.controller');
 const { authMiddleware } = require('../middleware/auth.middleware');
 const { authLimiter } = require('../middleware/rateLimit.middleware');
 
@@ -19,7 +27,26 @@ router.post('/register', authLimiter, register);
  */
 router.post('/login', authLimiter, login);
 
+/**
+ * @route POST /api/auth/forgot-password
+ * @desc Send OTP to user's email for password reset
+ * @access Public
+ */
+router.post('/forgot-password', authLimiter, forgotPassword);
 
+/**
+ * @route POST /api/auth/verify-otp
+ * @desc Verify OTP for password reset
+ * @access Public
+ */
+router.post('/verify-otp', authLimiter, verifyOTP);
+
+/**
+ * @route POST /api/auth/reset-password
+ * @desc Reset password with OTP verification
+ * @access Public
+ */
+router.post('/reset-password', authLimiter, resetPassword);
 
 /**
  * @route GET /api/auth/me

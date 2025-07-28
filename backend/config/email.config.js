@@ -6,10 +6,12 @@ const nodemailer = require('nodemailer');
 
 // Create a transporter object using the default SMTP transport
 const transporter = nodemailer.createTransport({
-  service: process.env.EMAIL_SERVICE || 'gmail',
+  host: "smtp.gmail.com",
+  port: 587,
+  secure: false,
   auth: {
-    user: process.env.EMAIL_USERNAME,
-    pass: process.env.EMAIL_PASSWORD,
+    user: process.env.NODEMAILER_USER,
+    pass: process.env.NODEMAILER_PASS,
   },
 });
 
@@ -24,7 +26,7 @@ const transporter = nodemailer.createTransport({
  */
 const sendEmail = async (options) => {
   const mailOptions = {
-    from: process.env.EMAIL_FROM || 'Live Quiz App <noreply@livequizapp.com>',
+    from: process.env.NODEMAILER_USER || 'Live Quiz App <noreply@livequizapp.com>',
     to: options.to,
     subject: options.subject,
     text: options.text,

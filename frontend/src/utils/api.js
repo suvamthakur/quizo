@@ -42,6 +42,9 @@ export const authAPI = {
   login: (credentials) => api.post("/auth/login", credentials),
   logout: () => api.post("/auth/logout"),
   getCurrentUser: () => api.get("/auth/me"),
+  forgotPassword: (data) => api.post("/auth/forgot-password", data),
+  verifyOTP: (data) => api.post("/auth/verify-otp", data),
+  resetPassword: (data) => api.post("/auth/reset-password", data),
 };
 
 // Quiz API calls
