@@ -31,7 +31,7 @@ const authLimiter = rateLimit({
 // Rate limit for quiz creation
 const quizCreationLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour
-  max: 5, // limit each IP to 5 quiz creations per hour
+  max: 50, // limit each IP to 5 quiz creations per hour
   standardHeaders: true,
   legacyHeaders: false,
   message: {

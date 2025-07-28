@@ -19,7 +19,7 @@ import { useTheme } from "./contexts/ThemeContext";
 import { AuthProvider } from "./contexts/AuthContext";
 import "./App.css";
 
-// Dark mode toggle button component
+// Dark mode toggle component
 const DarkModeToggle = () => {
   const { darkMode, toggleDarkMode } = useTheme();
 
@@ -27,7 +27,7 @@ const DarkModeToggle = () => {
     <div className="fixed top-4 right-4 z-50">
       <button
         onClick={toggleDarkMode}
-        className="rounded-full p-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors duration-200"
+        className="p-2 rounded-full bg-white dark:bg-gray-800 text-primary-600 dark:text-primary-400 shadow-md hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
         aria-label="Toggle dark mode"
       >
         {darkMode ? (
@@ -64,7 +64,7 @@ function App() {
     <Router>
       <AuthProvider>
         <ThemeProvider>
-          <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-200 w-screen">
+          <div className="min-h-screen bg-app theme-transition w-screen overflow-x-hidden">
             <DarkModeToggle />
 
             <Routes>

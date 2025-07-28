@@ -218,16 +218,16 @@ const WaitingRoom = () => {
   if (!quizData) {
     return (
       <div className="max-w-3xl mx-auto text-center py-12">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-white transition-colors duration-200">
+        <h2 className="text-xl font-semibold text-primary theme-transition">
           Quiz information not available
         </h2>
-        <p className="mt-2 text-gray-600 dark:text-gray-400 transition-colors duration-200">
+        <p className="mt-2 text-secondary theme-transition">
           {error || "Unable to load quiz data. Please try joining again."}
         </p>
         <div className="mt-6">
           <button
             onClick={() => navigate("/quizzes/join")}
-            className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
+            className="modern-button"
           >
             Back to Join Quiz
           </button>
@@ -238,82 +238,82 @@ const WaitingRoom = () => {
 
   return (
     <div className="max-w-4xl mx-auto">
-      <div className="bg-white dark:bg-gray-800 shadow overflow-hidden sm:rounded-lg transition-colors duration-200">
+      <div className="modern-card overflow-hidden">
         <div className="px-4 py-5 sm:px-6 flex justify-between items-center">
           <div>
-            <h3 className="text-lg leading-6 font-medium text-gray-900 dark:text-white transition-colors duration-200">
+            <h3 className="text-lg leading-6 font-medium text-primary theme-transition">
               Waiting Room
             </h3>
-            <p className="mt-1 max-w-2xl text-sm text-gray-500 dark:text-gray-400 transition-colors duration-200">
+            <p className="mt-1 max-w-2xl text-sm text-secondary theme-transition">
               Waiting for the quiz to start
             </p>
           </div>
           <button
             onClick={handleLeaveRoom}
-            className="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-indigo-700 dark:text-indigo-200 bg-indigo-100 dark:bg-indigo-900 hover:bg-indigo-200 dark:hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
+            className="modern-button-secondary text-xs px-3 py-1.5"
           >
             Leave Room
           </button>
         </div>
-        <div className="border-t border-gray-200 dark:border-gray-700 transition-colors duration-200">
+        <div className="border-t border-primary-100 dark:border-primary-800 theme-transition">
           <dl>
-            <div className="bg-gray-50 dark:bg-gray-900 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 transition-colors duration-200">
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400 transition-colors duration-200">
+            <div className="bg-primary-50 dark:bg-primary-900/20 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 theme-transition">
+              <dt className="text-sm font-medium text-secondary theme-transition">
                 Quiz Title
               </dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-white sm:mt-0 sm:col-span-2 transition-colors duration-200">
+              <dd className="mt-1 text-sm text-primary sm:mt-0 sm:col-span-2 theme-transition">
                 {quizData.title}
               </dd>
             </div>
-            <div className="bg-white dark:bg-gray-800 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 transition-colors duration-200">
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400 transition-colors duration-200">
+            <div className="bg-card px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 theme-transition">
+              <dt className="text-sm font-medium text-secondary theme-transition">
                 Creator
               </dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-white sm:mt-0 sm:col-span-2 transition-colors duration-200">
+              <dd className="mt-1 text-sm text-primary sm:mt-0 sm:col-span-2 theme-transition">
                 {quizData.creator?.username || "Unknown"}
               </dd>
             </div>
-            <div className="bg-gray-50 dark:bg-gray-900 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 transition-colors duration-200">
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400 transition-colors duration-200">
+            <div className="bg-primary-50 dark:bg-primary-900/20 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 theme-transition">
+              <dt className="text-sm font-medium text-secondary theme-transition">
                 Category
               </dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-white sm:mt-0 sm:col-span-2 transition-colors duration-200">
+              <dd className="mt-1 text-sm text-primary sm:mt-0 sm:col-span-2 theme-transition">
                 {quizData.category}
                 {quizData.topicName && ` - ${quizData.topicName}`}
               </dd>
             </div>
-            <div className="bg-white dark:bg-gray-800 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 transition-colors duration-200">
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400 transition-colors duration-200">
+            <div className="bg-card px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 theme-transition">
+              <dt className="text-sm font-medium text-secondary theme-transition">
                 Difficulty
               </dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-white sm:mt-0 sm:col-span-2 transition-colors duration-200">
+              <dd className="mt-1 text-sm text-primary sm:mt-0 sm:col-span-2 theme-transition">
                 <span
                   className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                     quizData.difficulty === "easy"
-                      ? "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200"
+                      ? "bg-success-light dark:bg-success-dark text-success-light dark:text-success-dark"
                       : quizData.difficulty === "medium"
-                      ? "bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200"
-                      : "bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200"
-                  } transition-colors duration-200`}
+                      ? "bg-warning-light dark:bg-warning-dark text-warning-light dark:text-warning-dark"
+                      : "bg-error-light dark:bg-error-dark text-error-light dark:text-error-dark"
+                  } theme-transition`}
                 >
                   {quizData.difficulty.charAt(0).toUpperCase() +
                     quizData.difficulty.slice(1)}
                 </span>
               </dd>
             </div>
-            <div className="bg-gray-50 dark:bg-gray-900 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 transition-colors duration-200">
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400 transition-colors duration-200">
+            <div className="bg-primary-50 dark:bg-primary-900/20 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 theme-transition">
+              <dt className="text-sm font-medium text-secondary theme-transition">
                 Scheduled Start Time
               </dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-white sm:mt-0 sm:col-span-2 transition-colors duration-200">
+              <dd className="mt-1 text-sm text-primary sm:mt-0 sm:col-span-2 theme-transition">
                 {formatDate(quizData.scheduledFor)}
               </dd>
             </div>
-            <div className="bg-white dark:bg-gray-800 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 transition-colors duration-200">
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400 transition-colors duration-200">
+            <div className="bg-card px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 theme-transition">
+              <dt className="text-sm font-medium text-secondary theme-transition">
                 Time Remaining
               </dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-white sm:mt-0 sm:col-span-2 transition-colors duration-200">
+              <dd className="mt-1 text-sm text-primary sm:mt-0 sm:col-span-2 theme-transition">
                 {countdown ? (
                   <div className="flex space-x-4">
                     <div className="text-center">
@@ -350,18 +350,18 @@ const WaitingRoom = () => {
         </div>
       </div>
 
-      <div className="mt-8 bg-white dark:bg-gray-800 shadow overflow-hidden sm:rounded-lg transition-colors duration-200">
+      <div className="mt-8 modern-card overflow-hidden">
         <div className="px-4 py-5 sm:px-6">
-          <h3 className="text-lg leading-6 font-medium text-gray-900 dark:text-white transition-colors duration-200">
+          <h3 className="text-lg leading-6 font-medium text-primary theme-transition">
             Participants (
             {participants.filter((p) => p.status !== "left").length})
           </h3>
-          <p className="mt-1 max-w-2xl text-sm text-gray-500 dark:text-gray-400 transition-colors duration-200">
+          <p className="mt-1 max-w-2xl text-sm text-secondary theme-transition">
             People who have joined this quiz
           </p>
         </div>
-        <div className="border-t border-gray-200 dark:border-gray-700 transition-colors duration-200">
-          <div className="divide-y divide-gray-200 dark:divide-gray-700 transition-colors duration-200">
+        <div className="border-t border-primary-100 dark:border-primary-800 theme-transition">
+          <div className="divide-y divide-primary-100 dark:divide-primary-800 theme-transition">
             {participants.filter((p) => p.status !== "left").length > 0 ? (
               participants
                 .filter((p) => p.status !== "left")
@@ -371,17 +371,17 @@ const WaitingRoom = () => {
                     className="px-4 py-3 flex items-center justify-between"
                   >
                     <div className="flex items-center">
-                      <div className="flex-shrink-0 h-10 w-10 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center transition-colors duration-200">
-                        <span className="text-indigo-800 dark:text-indigo-200 font-medium transition-colors duration-200">
+                      <div className="flex-shrink-0 h-10 w-10 rounded-full bg-primary-100 dark:bg-primary-800 flex items-center justify-center theme-transition">
+                        <span className="text-primary-600 dark:text-primary-400 font-medium theme-transition">
                           {participant.username?.charAt(0).toUpperCase() || "?"}
                         </span>
                       </div>
                       <div className="ml-4">
-                        <div className="text-sm font-medium text-gray-900 dark:text-white transition-colors duration-200">
+                        <div className="text-sm font-medium text-primary theme-transition">
                           {participant.username}
                         </div>
                         {participant.joinedAt && (
-                          <div className="text-xs text-gray-500 dark:text-gray-400 transition-colors duration-200">
+                          <div className="text-xs text-secondary theme-transition">
                             Joined{" "}
                             {new Date(
                               participant.joinedAt
@@ -391,14 +391,14 @@ const WaitingRoom = () => {
                       </div>
                     </div>
                     {participant.status && (
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 transition-colors duration-200">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-light dark:bg-success-dark text-success-light dark:text-success-dark theme-transition">
                         {participant.status}
                       </span>
                     )}
                   </div>
                 ))
             ) : (
-              <div className="px-4 py-5 text-center text-sm text-gray-500 dark:text-gray-400 transition-colors duration-200">
+              <div className="px-4 py-5 text-center text-sm text-secondary theme-transition">
                 No participants have joined yet
               </div>
             )}
@@ -407,7 +407,7 @@ const WaitingRoom = () => {
       </div>
 
       <div className="mt-8 text-center">
-        <p className="text-sm text-gray-500 dark:text-gray-400 transition-colors duration-200">
+        <p className="text-sm text-secondary theme-transition">
           The quiz will start automatically at the scheduled time.
           <br />
           You will be automatically redirected when the quiz begins.

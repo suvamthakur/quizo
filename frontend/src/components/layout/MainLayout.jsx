@@ -19,30 +19,30 @@ const MainLayout = () => {
   };
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <div className="flex h-screen bg-app theme-transition">
       {/* Sidebar for desktop */}
       <div className="hidden md:flex md:flex-shrink-0">
         <div className="flex flex-col w-64">
-          <div className="flex flex-col flex-grow pt-5 overflow-y-auto bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 transition-colors duration-200">
+          <div className="flex flex-col flex-grow pt-5 overflow-y-auto bg-card border-r border-app theme-transition">
             <div className="flex items-center flex-shrink-0 px-4">
-              <h1 className="text-xl font-bold text-gray-800 dark:text-white transition-colors duration-200">Quizo</h1>
+              <h1 className="text-xl font-bold text-primary">Quizo</h1>
             </div>
             <div className="mt-5 flex-grow flex flex-col">
               <nav className="flex-1 px-2 pb-4 space-y-1">
                 <Link
                   to="/dashboard"
-                  className={`group flex items-center px-2 py-2 text-sm font-medium rounded-md ${
+                  className={`group flex items-center px-3 py-2 text-sm font-medium rounded-md ${
                     location.pathname === '/dashboard'
-                      ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200'
-                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                  } transition-colors duration-200`}
+                      ? 'bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300'
+                      : 'text-secondary hover:bg-gray-100/80 dark:hover:bg-gray-800/50'
+                  } theme-transition`}
                 >
                   <svg
                     className={`mr-3 h-5 w-5 ${
                       location.pathname === '/dashboard'
-                        ? 'text-indigo-500 dark:text-indigo-400'
-                        : 'text-gray-400 dark:text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300'
-                    } transition-colors duration-200`}
+                        ? 'text-primary-600 dark:text-primary-400'
+                        : 'text-gray-400 dark:text-gray-500 group-hover:text-primary-500 dark:group-hover:text-primary-400'
+                    } theme-transition`}
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"

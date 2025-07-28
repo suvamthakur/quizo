@@ -18,35 +18,63 @@
   }
 }
 
-/* Dark mode transitions */
-.dark-transition {
-  transition: background-color 0.3s ease, color 0.3s ease;
+/* Modern UI Classes */
+
+/* Card styling */
+.modern-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+  background-color: var(--color-card-light);
+  border: 1px solid var(--color-border-light);
+  overflow: hidden;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+.dark .modern-card {
+  background-color: var(--color-card-dark);
+  border-color: var(--color-border-dark);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
+/* Button styling */
+.modern-button {
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  background-color: var(--color-primary-600);
+  color: white;
+  border: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-.dark ::-webkit-scrollbar-track {
-  background: #374151;
+.dark .modern-button {
+  background-color: var(--color-primary-500);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 4px;
+/* Input styling */
+.modern-input {
+  border-radius: 8px;
+  border: 1px solid var(--color-border-light);
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-input-light);
+  transition: all 0.2s ease;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
+.modern-input:focus {
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px var(--color-primary-100);
+  outline: none;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #4b5563;
+.dark .modern-input {
+  background-color: var(--color-input-dark);
+  border-color: var(--color-border-dark);
+  color: var(--color-text-primary-dark);
+}
+
+.dark .modern-input:focus {
+  border-color: var(--color-primary-400);
+  box-shadow: 0 0 0 3px var(--color-primary-900);
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
