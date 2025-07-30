@@ -18,7 +18,21 @@ const ProtectedRoute = () => {
     );
   }
 
-  return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
+  // Check if user is authenticated and email is verified
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  // Get user data from localStorage to check email verification status
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
+  const isEmailVerified = userData?.isEmailVerified;
+
+  // If email is not verified, redirect to login with a message
+  if (!isEmailVerified) {
+    return <Navigate to="/login" state={{ message: "Please verify your email before accessing the dashboard." }} replace />;
+  }
+
+  return <Outlet />;
 };
 
 export default ProtectedRoute;

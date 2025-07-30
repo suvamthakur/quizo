@@ -89,11 +89,10 @@ export const AuthProvider = ({ children }) => {
       const response = await authAPI.register(userData);
 
       if (response.data.success) {
-        localStorage.setItem("token", response.data.data.token);
-        localStorage.setItem("user", JSON.stringify(response.data.data.user));
-        setUser(response.data.data.user);
-        navigate("/dashboard");
-        return { success: true };
+        // Don't set token or user data yet - need email verification first
+        // Navigate to email verification page with email in state
+        navigate("/verify-email", { state: { email: userData.email } });
+        return { success: true, requiresVerification: true };
       } else {
         setError(response.data.message || "Registration failed");
         return { success: false, message: response.data.message };

@@ -18,6 +18,60 @@ const generateToken = (user) => {
 };
 
 /**
+ * Verify email with OTP
+ * @route POST /api/auth/verify-email
+ * @access Public
+ */
+exports.verifyEmail = async (req, res, next) => {
+  try {
+    const { email, otp } = req.body;
+
+    if (!email || !otp) {
+      return res.status(400).json({ message: 'Please provide email and OTP' });
+    }
+
+    // Find user by email and token
+    const user = await User.findOne({
+      email,
+      emailVerificationToken: otp,
+      emailVerificationExpire: { $gt: Date.now() },
+    });
+
+    if (!user) {
+      return res.status(400).json({ message: 'Invalid or expired OTP' });
+    }
+
+    // Mark email as verified
+    user.isEmailVerified = true;
+    user.emailVerificationToken = undefined;
+    user.emailVerificationExpire = undefined;
+
+    await user.save();
+
+    // Generate token after verification
+    const token = generateToken(user);
+
+    res.status(200).json({
+      success: true,
+      message: 'Email verified successfully',
+      data: {
+        user: {
+          _id: user._id,
+          username: user.username,
+          email: user.email,
+          role: user.role,
+          profilePicture: user.profilePicture,
+          createdAt: user.createdAt
+        },
+        token
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
  * Register a new user
  * @route POST /api/auth/register
  * @access Public
@@ -35,34 +89,69 @@ exports.register = async (req, res, next) => {
       return res.status(400).json({ message: 'Username already taken' });
     }
 
+    // Generate OTP for email verification
+    const otp = generateOTP();
+    
     // Create new user
     const user = new User({
       username,
       email,
-      password
+      password,
+      emailVerificationToken: otp,
+      emailVerificationExpire: Date.now() + 3600000 // 1 hour from now
     });
 
     // Save user to database
     await user.save();
 
-    // Generate token
-    const token = generateToken(user);
+    // Create verification email
+    const message = `
+      <h1>Email Verification</h1>
+      <p>Thank you for registering with Live Quiz App.</p>
+      <p>Your OTP for email verification is: <strong>${otp}</strong></p>
+      <p>This OTP is valid for 1 hour.</p>
+    `;
 
-    // Return user data and token
-    res.status(201).json({
-      success: true,
-      data: {
-        user: {
-          _id: user._id,
-          username: user.username,
-          email: user.email,
-          role: user.role,
-          profilePicture: user.profilePicture,
-          createdAt: user.createdAt
-        },
-        token
-      }
-    });
+    try {
+      await sendEmail({
+        to: user.email,
+        subject: 'Email Verification OTP',
+        html: message,
+      });
+
+      // Return user data without token
+      res.status(201).json({
+        success: true,
+        message: 'Registration successful. Please verify your email.',
+        data: {
+          user: {
+            _id: user._id,
+            username: user.username,
+            email: user.email,
+            role: user.role,
+            profilePicture: user.profilePicture,
+            createdAt: user.createdAt
+          }
+        }
+      });
+    } catch (error) {
+      // If email sending fails, still create the user but inform the client
+      console.log('Error sending verification email:', error);
+      return res.status(201).json({
+        success: true,
+        message: 'Registration successful but verification email could not be sent. Please contact support.',
+        data: {
+          user: {
+            _id: user._id,
+            username: user.username,
+            email: user.email,
+            role: user.role,
+            profilePicture: user.profilePicture,
+            createdAt: user.createdAt
+          }
+        }
+      });
+    }
   } catch (error) {
     next(error);
   }
@@ -89,6 +178,11 @@ exports.login = async (req, res, next) => {
       return res.status(401).json({ message: 'Invalid credentials' });
     }
 
+    // Check if email is verified
+    if (!user.isEmailVerified) {
+      return res.status(403).json({ message: 'Please verify your email before logging in' });
+    }
+
     // Generate token
     const token = generateToken(user);
 
@@ -102,6 +196,7 @@ exports.login = async (req, res, next) => {
           email: user.email,
           role: user.role,
           profilePicture: user.profilePicture,
+          isEmailVerified: user.isEmailVerified,
           createdAt: user.createdAt
         },
         token

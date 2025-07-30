@@ -15,7 +15,7 @@ http://localhost:5000/api
 
 - **URL**: `/auth/register`
 - **Method**: `POST`
-- **Description**: Register a new user
+- **Description**: Register a new user and send email verification OTP
 - **Request Body**:
 
 ```json
@@ -24,13 +24,51 @@ http://localhost:5000/api
   "email": "test@example.com",
   "password": "password123"
 }
-````
+```
 
 - **Response**:
 
 ```json
 {
   "success": true,
+  "message": "Registration successful. Please verify your email.",
+  "data": {
+    "user": {
+      "_id": "user_id",
+      "username": "testuser",
+      "email": "test@example.com",
+      "role": "user",
+      "profilePicture": "default-avatar.png",
+      "createdAt": "2023-01-01T00:00:00.000Z"
+    }
+  }
+}
+```
+
+- **Error Responses**:
+  - `400 Bad Request`: Username or email already exists
+  - `400 Bad Request`: Validation error (e.g., password too short)
+
+### 2. Verify Email
+
+- **URL**: `/auth/verify-email`
+- **Method**: `POST`
+- **Description**: Verify user email with OTP after registration
+- **Request Body**:
+
+```json
+{
+  "email": "test@example.com",
+  "otp": "123456"
+}
+```
+
+- **Response**:
+
+```json
+{
+  "success": true,
+  "message": "Email verified successfully",
   "data": {
     "user": {
       "_id": "user_id",
@@ -40,17 +78,16 @@ http://localhost:5000/api
       "profilePicture": "default-avatar.png",
       "createdAt": "2023-01-01T00:00:00.000Z"
     },
-    "token": "jwt_token",
-    "refreshToken": "refresh_token"
+    "token": "jwt_token"
   }
 }
 ```
 
 - **Error Responses**:
-  - `400 Bad Request`: Username or email already exists
-  - `400 Bad Request`: Validation error (e.g., password too short)
+  - `400 Bad Request`: Invalid or expired OTP
+  - `400 Bad Request`: Missing email or OTP
 
-### 2. Login User
+### 3. Login User
 
 - **URL**: `/auth/login`
 - **Method**: `POST`
@@ -76,6 +113,7 @@ http://localhost:5000/api
       "email": "test@example.com",
       "role": "user",
       "profilePicture": "default-avatar.png",
+      "isEmailVerified": true,
       "createdAt": "2023-01-01T00:00:00.000Z"
     },
     "token": "jwt_token",
@@ -86,8 +124,9 @@ http://localhost:5000/api
 
 - **Error Responses**:
   - `401 Unauthorized`: Invalid credentials
+  - `403 Forbidden`: Email not verified
 
-### 3. Get Current User
+### 4. Get Current User
 
 - **URL**: `/auth/me`
 - **Method**: `GET`
@@ -131,7 +170,7 @@ Authorization: Bearer jwt_token
   - `401 Unauthorized`: No token or invalid token
   - `404 Not Found`: User not found
 
-### 4. Logout User
+### 5. Logout User
 
 - **URL**: `/auth/logout`
 - **Method**: `POST`
@@ -154,7 +193,7 @@ Authorization: Bearer jwt_token
 - **Error Responses**:
   - `401 Unauthorized`: No token or invalid token
 
-### 5. Forgot Password
+### 6. Forgot Password
 
 - **URL**: `/auth/forgot-password`
 - **Method**: `POST`
@@ -181,7 +220,7 @@ Authorization: Bearer jwt_token
   - `404 Not Found`: No user found with that email address
   - `500 Internal Server Error`: Email could not be sent
 
-### 6. Verify OTP
+### 7. Verify OTP
 
 - **URL**: `/auth/verify-otp`
 - **Method**: `POST`
@@ -208,7 +247,7 @@ Authorization: Bearer jwt_token
   - `400 Bad Request`: Please provide email and OTP
   - `400 Bad Request`: Invalid or expired OTP
 
-### 7. Reset Password
+### 8. Reset Password
 
 - **URL**: `/auth/reset-password`
 - **Method**: `POST`

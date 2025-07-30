@@ -6,7 +6,8 @@ const {
   logout, 
   forgotPassword, 
   verifyOTP, 
-  resetPassword 
+  resetPassword,
+  verifyEmail
 } = require('../controllers/auth.controller');
 const { authMiddleware } = require('../middleware/auth.middleware');
 const { authLimiter } = require('../middleware/rateLimit.middleware');
@@ -19,6 +20,13 @@ const router = express.Router();
  * @access Public
  */
 router.post('/register', authLimiter, register);
+
+/**
+ * @route POST /api/auth/verify-email
+ * @desc Verify user email with OTP
+ * @access Public
+ */
+router.post('/verify-email', authLimiter, verifyEmail);
 
 /**
  * @route POST /api/auth/login

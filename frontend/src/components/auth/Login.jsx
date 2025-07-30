@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 
 const Login = () => {
@@ -10,12 +10,14 @@ const Login = () => {
   const [error, setError] = useState("");
   const { login, loading, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   // Redirect if already authenticated
-  if (isAuthenticated) {
-    navigate("/dashboard");
-    return null;
-  }
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/dashboard");
+    }
+  }, [isAuthenticated, navigate]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -54,12 +56,12 @@ const Login = () => {
           </p>
         </div>
 
-        {error && (
+        {(error || location.state?.message) && (
           <div className="rounded-md bg-error-50 dark:bg-error-900/30 p-4 theme-transition">
             <div className="flex">
               <div className="ml-3">
                 <h3 className="text-sm font-medium text-error-light dark:text-error-dark theme-transition">
-                  {error}
+                  {error || location.state?.message}
                 </h3>
               </div>
             </div>

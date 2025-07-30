@@ -44,6 +44,9 @@ const Register = () => {
 
     if (!result.success) {
       setError(result.message || "Registration failed");
+    } else if (result.requiresVerification) {
+      // Registration successful, user will be redirected to email verification
+      // The navigation is handled in the AuthContext
     }
   };
 
