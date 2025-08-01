@@ -62,6 +62,7 @@ export const quizAPI = {
   getUserStats: () => api.get("/quiz/user-stats"),
   getCompletedQuizzes: () => api.get("/quiz/completed"),
   getScheduledQuizzes: () => api.get("/quiz/scheduled"),
+  getUserQuizQuestions: (userId) => api.get(`/quiz/user-questions/${userId}`),
 };
 
 export default api;

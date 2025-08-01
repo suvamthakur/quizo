@@ -58,34 +58,52 @@ const MainLayout = () => {
                   Dashboard
                 </Link>
 
-                <Link
-                  to="/quizzes"
-                  className={`group flex items-center px-2 py-2 text-sm font-medium rounded-md ${
-                    location.pathname.includes('/quizzes')
-                      ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200'
-                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                  } transition-colors duration-200`}
-                >
-                  <svg
-                    className={`mr-3 h-5 w-5 ${
-                      location.pathname.includes('/quizzes')
-                        ? 'text-indigo-500 dark:text-indigo-400'
-                        : 'text-gray-400 dark:text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300'
+                <div className="space-y-1">
+                  <Link
+                    to="/quizzes"
+                    className={`group flex items-center px-2 py-2 text-sm font-medium rounded-md ${
+                      location.pathname === '/quizzes'
+                        ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200'
+                        : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                     } transition-colors duration-200`}
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-                    />
-                  </svg>
-                  Quizzes
-                </Link>
+                    <svg
+                      className={`mr-3 h-5 w-5 ${
+                        location.pathname.includes('/quizzes')
+                          ? 'text-indigo-500 dark:text-indigo-400'
+                          : 'text-gray-400 dark:text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300'
+                      } transition-colors duration-200`}
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                      />
+                    </svg>
+                    Quizzes
+                  </Link>
+                  
+                  {/* Sub-items under Quizzes */}
+                  {location.pathname.includes('/quizzes') && (
+                    <div className="pl-10 space-y-1">
+                      <Link
+                        to="/quizzes/previous"
+                        className={`group flex items-center px-2 py-1 text-sm font-medium rounded-md ${
+                          location.pathname.includes('/quizzes/previous')
+                            ? 'text-indigo-700 dark:text-indigo-200'
+                            : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                        } transition-colors duration-200`}
+                      >
+                        <span className="truncate">Previous Quizzes</span>
+                      </Link>
+                    </div>
+                  )}
+                </div>
               </nav>
             </div>
             <div className="flex-shrink-0 flex border-t border-gray-200 dark:border-gray-700 p-4 transition-colors duration-200">
@@ -182,17 +200,36 @@ const MainLayout = () => {
             >
               Dashboard
             </Link>
-            <Link
-              to="/quizzes"
-              className={`block px-3 py-2 rounded-md text-base font-medium ${
-                location.pathname.includes('/quizzes')
-                  ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200'
-                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-              } transition-colors duration-200`}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Quizzes
-            </Link>
+            <div>
+              <Link
+                to="/quizzes"
+                className={`block px-3 py-2 rounded-md text-base font-medium ${
+                  location.pathname === '/quizzes'
+                    ? 'bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200'
+                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                } transition-colors duration-200`}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Quizzes
+              </Link>
+              
+              {/* Sub-items under Quizzes for mobile */}
+              {location.pathname.includes('/quizzes') && (
+                <div className="pl-6">
+                  <Link
+                    to="/quizzes/previous"
+                    className={`block px-3 py-2 rounded-md text-sm font-medium ${
+                      location.pathname.includes('/quizzes/previous')
+                        ? 'text-indigo-700 dark:text-indigo-200'
+                        : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                    } transition-colors duration-200`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Previous Quizzes
+                  </Link>
+                </div>
+              )}
+            </div>
             <div className="pt-4 pb-3 border-t border-gray-200 dark:border-gray-700 transition-colors duration-200">
               <div className="flex items-center px-3">
                 <div className="ml-3">

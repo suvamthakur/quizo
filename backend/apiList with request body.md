@@ -459,7 +459,58 @@ if (pm.response.code === 200 || pm.response.code === 201) {
   - Type: Bearer Token
   - Token: {{token}}
 
-#### 8. Forgot Password
+#### 8. Get User Quiz Questions with Answers
+
+- Method: GET
+- URL: {{baseUrl}}/quiz/user-questions/:userId
+- Authorization:
+  - Type: Bearer Token
+  - Token: {{token}}
+- Description: Retrieves all quizzes with questions and answers played by a specific user
+- Response:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "quizId": "60d21b4667d0d8992e610c85",
+      "title": "JavaScript Fundamentals",
+      "topicName": "Programming",
+      "difficulty": "medium",
+      "totalScore": 80,
+      "correctAnswers": 8,
+      "incorrectAnswers": 2,
+      "completedAt": "2023-12-31T12:30:00Z",
+      "questions": [
+        {
+          "questionText": "What is JavaScript?",
+          "options": [
+            {
+              "optionId": "60d21b4667d0d8992e610c86",
+              "optionText": "A programming language",
+              "isCorrect": true,
+              "wasSelected": true
+            },
+            {
+              "optionId": "60d21b4667d0d8992e610c87",
+              "optionText": "A markup language",
+              "isCorrect": false,
+              "wasSelected": false
+            }
+          ],
+          "explanation": "JavaScript is a programming language used for web development",
+          "points": 1,
+          "userAnswerCorrect": true,
+          "pointsEarned": 1
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### 9. Forgot Password
 
 - Method: POST
 - URL: {{baseUrl}}/auth/forgot-password
@@ -471,7 +522,7 @@ if (pm.response.code === 200 || pm.response.code === 201) {
 }
 ```
 
-#### 9. Verify OTP
+#### 10. Verify OTP
 
 - Method: POST
 - URL: {{baseUrl}}/auth/verify-otp
@@ -484,7 +535,7 @@ if (pm.response.code === 200 || pm.response.code === 201) {
 }
 ```
 
-#### 10. Reset Password
+#### 11. Reset Password
 
 - Method: POST
 - URL: {{baseUrl}}/auth/reset-password

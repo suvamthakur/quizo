@@ -8,6 +8,7 @@ const {
   getUserQuizStats,
   getCompletedQuizzes,
   getScheduledQuizzes,
+  getUserQuizQuestions,
 } = require("../controllers/quiz.controller");
 const { authMiddleware } = require("../middleware/auth.middleware");
 const { quizCreationLimiter } = require("../middleware/rateLimit.middleware");
@@ -62,6 +63,13 @@ router.get("/completed", authMiddleware, getCompletedQuizzes);
  * @access Private
  */
 router.get("/scheduled", authMiddleware, getScheduledQuizzes);
+
+/**
+ * @route GET /api/quiz/user-questions/:userId
+ * @desc Get all quiz questions with answers played by a specific user
+ * @access Private
+ */
+router.get("/user-questions/:userId", authMiddleware, getUserQuizQuestions);
 
 /**
  * @route GET /api/quiz/:id/current-question
