@@ -154,6 +154,91 @@ Authorization: Bearer jwt_token
 - **Error Responses**:
   - `401 Unauthorized`: No token or invalid token
 
+### 5. Forgot Password
+
+- **URL**: `/auth/forgot-password`
+- **Method**: `POST`
+- **Description**: Send OTP to user's email for password reset
+- **Request Body**:
+
+```json
+{
+  "email": "test@example.com"
+}
+```
+
+- **Response**:
+
+```json
+{
+  "success": true,
+  "message": "OTP sent to email"
+}
+```
+
+- **Error Responses**:
+  - `400 Bad Request`: Please provide an email address
+  - `404 Not Found`: No user found with that email address
+  - `500 Internal Server Error`: Email could not be sent
+
+### 6. Verify OTP
+
+- **URL**: `/auth/verify-otp`
+- **Method**: `POST`
+- **Description**: Verify OTP for password reset
+- **Request Body**:
+
+```json
+{
+  "email": "test@example.com",
+  "otp": "123456"
+}
+```
+
+- **Response**:
+
+```json
+{
+  "success": true,
+  "message": "OTP verified successfully"
+}
+```
+
+- **Error Responses**:
+  - `400 Bad Request`: Please provide email and OTP
+  - `400 Bad Request`: Invalid or expired OTP
+
+### 7. Reset Password
+
+- **URL**: `/auth/reset-password`
+- **Method**: `POST`
+- **Description**: Reset password after OTP verification
+- **Request Body**:
+
+```json
+{
+  "email": "test@example.com",
+  "otp": "123456",
+  "password": "newpassword123",
+  "confirmPassword": "newpassword123"
+}
+```
+
+- **Response**:
+
+```json
+{
+  "success": true,
+  "message": "Password reset successful"
+}
+```
+
+- **Error Responses**:
+  - `400 Bad Request`: Please provide email, OTP, password and confirm password
+  - `400 Bad Request`: Passwords do not match
+  - `400 Bad Request`: Password must be at least 8 characters long
+  - `400 Bad Request`: Invalid or expired OTP
+
 ## Quiz APIs
 
 ### 1. Create Quiz
@@ -373,3 +458,94 @@ if (pm.response.code === 200 || pm.response.code === 201) {
 - Authorization:
   - Type: Bearer Token
   - Token: {{token}}
+
+#### 8. Get User Quiz Questions with Answers
+
+- Method: GET
+- URL: {{baseUrl}}/quiz/user-questions/:userId
+- Authorization:
+  - Type: Bearer Token
+  - Token: {{token}}
+- Description: Retrieves all quizzes with questions and answers played by a specific user
+- Response:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "quizId": "60d21b4667d0d8992e610c85",
+      "title": "JavaScript Fundamentals",
+      "topicName": "Programming",
+      "difficulty": "medium",
+      "totalScore": 80,
+      "correctAnswers": 8,
+      "incorrectAnswers": 2,
+      "completedAt": "2023-12-31T12:30:00Z",
+      "questions": [
+        {
+          "questionText": "What is JavaScript?",
+          "options": [
+            {
+              "optionId": "60d21b4667d0d8992e610c86",
+              "optionText": "A programming language",
+              "isCorrect": true,
+              "wasSelected": true
+            },
+            {
+              "optionId": "60d21b4667d0d8992e610c87",
+              "optionText": "A markup language",
+              "isCorrect": false,
+              "wasSelected": false
+            }
+          ],
+          "explanation": "JavaScript is a programming language used for web development",
+          "points": 1,
+          "userAnswerCorrect": true,
+          "pointsEarned": 1
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### 9. Forgot Password
+
+- Method: POST
+- URL: {{baseUrl}}/auth/forgot-password
+- Body (raw JSON):
+
+```json
+{
+  "email": "test@example.com"
+}
+```
+
+#### 10. Verify OTP
+
+- Method: POST
+- URL: {{baseUrl}}/auth/verify-otp
+- Body (raw JSON):
+
+```json
+{
+  "email": "test@example.com",
+  "otp": "123456"
+}
+```
+
+#### 11. Reset Password
+
+- Method: POST
+- URL: {{baseUrl}}/auth/reset-password
+- Body (raw JSON):
+
+```json
+{
+  "email": "test@example.com",
+  "otp": "123456",
+  "password": "newpassword123",
+  "confirmPassword": "newpassword123"
+}
+```
