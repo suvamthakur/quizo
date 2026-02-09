@@ -7,6 +7,91 @@ const schedulerService = require("../services/scheduler.service");
 const mongoose = require("mongoose");
 
 /**
+ * Get user quiz questions with answers
+ * @route GET /api/quiz/user-questions/:userId
+ * @access Private
+ */
+exports.getUserQuizQuestions = async (req, res, next) => {
+  try {
+    const { userId } = req.params;
+    
+    // Validate userId
+    if (!mongoose.Types.ObjectId.isValid(userId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid user ID format",
+      });
+    }
+
+    // Find all results for the specified user
+    const results = await Result.find({
+      user: userId,
+      status: "completed",
+    })
+    .populate({
+      path: "quiz",
+      select: "title topicName questions difficulty",
+      populate: {
+        path: "questions",
+        select: "text options explanation points"
+      }
+    })
+    .sort({ completedAt: -1 })
+    .lean({ virtuals: true });
+
+    if (!results || results.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "No quiz results found for this user",
+      });
+    }
+
+    // Format the response data
+    const userQuizzes = results.map((result) => {
+      // Map user's answers to questions
+      const questionsWithUserAnswers = result.quiz.questions.map((question, index) => {
+        // Find user's answer for this question if it exists
+        const userAnswer = result.answers.find(answer => answer.questionIndex === index);
+        
+        return {
+          questionText: question.text,
+          options: question.options.map(option => ({
+            optionId: option._id,
+            optionText: option.text,
+            isCorrect: option.isCorrect,
+            // Check if this was the user's selected option
+            wasSelected: userAnswer ? userAnswer.selectedOption.toString() === option._id.toString() : false
+          })),
+          explanation: question.explanation,
+          points: question.points,
+          userAnswerCorrect: userAnswer ? userAnswer.isCorrect : false,
+          pointsEarned: userAnswer ? userAnswer.points : 0
+        };
+      });
+
+      return {
+        quizId: result.quiz._id,
+        title: result.quiz.title,
+        topicName: result.quiz.topicName,
+        difficulty: result.quiz.difficulty,
+        totalScore: result.totalScore,
+        correctAnswers: result.correctAnswers,
+        incorrectAnswers: result.incorrectAnswers,
+        completedAt: result.completedAt,
+        questions: questionsWithUserAnswers
+      };
+    });
+
+    res.status(200).json({
+      success: true,
+      data: userQuizzes,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
  * Get user quiz statistics
  * @route GET /api/quiz/user-stats
  * @access Private

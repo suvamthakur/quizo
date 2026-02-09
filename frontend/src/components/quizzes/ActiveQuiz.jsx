@@ -573,14 +573,14 @@ const ActiveQuiz = () => {
                   </dd>
                 </div>
 
-                <div className="bg-card px-4 py-5 sm:px-6 theme-transition">
+                {/* <div className="bg-card px-4 py-5 sm:px-6 theme-transition">
                   <dt className="text-sm font-medium text-secondary">
                     Total Participants
                   </dt>
                   <dd className="mt-1 text-sm text-primary">
                     {statistics.totalParticipants}
                   </dd>
-                </div>
+                </div> */}
 
                 {/* <div className="bg-primary-50 dark:bg-primary-900/20 px-4 py-5 sm:px-6 theme-transition">
                   <dt className="text-sm font-medium text-secondary">
@@ -591,7 +591,7 @@ const ActiveQuiz = () => {
                   </dd>
                 </div> */}
 
-                <div className="bg-card px-4 py-5 sm:px-6 theme-transition">
+                {/* <div className="bg-card px-4 py-5 sm:px-6 theme-transition">
                   <dt className="text-sm font-medium text-secondary">
                     Correct Answers
                   </dt>
@@ -606,7 +606,7 @@ const ActiveQuiz = () => {
                       {statistics.percentCorrect}%
                     </p>
                   </dd>
-                </div>
+                </div> */}
               </dl>
             </div>
           </div>

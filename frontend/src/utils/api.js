@@ -42,6 +42,9 @@ export const authAPI = {
   login: (credentials) => api.post("/auth/login", credentials),
   logout: () => api.post("/auth/logout"),
   getCurrentUser: () => api.get("/auth/me"),
+  forgotPassword: (data) => api.post("/auth/forgot-password", data),
+  verifyOTP: (data) => api.post("/auth/verify-otp", data),
+  resetPassword: (data) => api.post("/auth/reset-password", data),
 };
 
 // Quiz API calls
@@ -59,6 +62,7 @@ export const quizAPI = {
   getUserStats: () => api.get("/quiz/user-stats"),
   getCompletedQuizzes: () => api.get("/quiz/completed"),
   getScheduledQuizzes: () => api.get("/quiz/scheduled"),
+  getUserQuizQuestions: (userId) => api.get(`/quiz/user-questions/${userId}`),
 };
 
 export default api;
