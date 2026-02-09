@@ -16,12 +16,12 @@ const initialize = () => {
   console.log('Initializing scheduler service...');
   
   // Schedule the main task to check for quizzes that need to be started
-  // This runs every minute
-  cron.schedule('* * * * *', async () => {
+  // (5 sec)
+  cron.schedule('*/5 * * * * *', async () => {
     try {
       await checkScheduledQuizzes();
     } catch (error) {
-      console.error('Error in scheduled quiz check:', error);
+      console.error('Error in scheduled q`uiz check:', error);
     }
   });
   
@@ -39,8 +39,8 @@ const checkScheduledQuizzes = async () => {
   const quizzesToStart = await Quiz.find({
     status: 'scheduled',
     scheduledFor: {
-      $lte: new Date(now.getTime() + 60 * 1000), // Current time + 1 minute
-      $gte: new Date(now.getTime() - 60 * 1000)  // Current time - 1 minute (to catch any missed ones)
+      $lte: new Date(now.getTime() + 5 * 1000), // now + 5 sec
+      $gte: new Date(now.getTime() - 5 * 1000)  // now - 5 sec
     }
   });
   

@@ -302,7 +302,11 @@ async function generateQuizQuestions(quizParams) {
     console.log("Sending request to Gemini API...");
     const result = await chat.sendMessage(prompt);
     const response = await result.response;
+
+    console.log("response from AI: ", response)
     const text = response.text();
+
+    console.timeLog("TEXT: ", text)
 
     console.log("Received response from Gemini API, text length:", text.length);
     console.log("Response sample:", text.substring(0, 100) + "...");
